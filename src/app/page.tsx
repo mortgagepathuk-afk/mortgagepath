@@ -1,11 +1,14 @@
 import Link from "next/link";
-import MiniCalculator from "@/components/MiniCalculator";
+import MiniCalculator from "../components/MiniCalculator";
+import { ShieldCheck, Lock, Sparkle } from "../components/Icons";
 
 export default function HomePage() {
   return (
     <div className="space-y-10">
       {/* HERO (locked copy) */}
       <section className="rounded-2xl bg-emerald-50 p-8 sm:p-12">
+        <p className="text-sm font-semibold text-emerald-800">MortgagePath</p>
+
         <div className="max-w-3xl">
           <h1 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
             Understand UK mortgages - before you speak to an adviser
@@ -38,10 +41,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Trust bar */}
+      {/* Trust bar (with icons) */}
       <section className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="text-sm font-medium text-slate-900">
+          <div className="flex items-center gap-2 text-sm font-medium text-slate-900">
+            <ShieldCheck className="h-5 w-5 text-emerald-700" />
             No credit score impact
           </div>
           <div className="mt-1 text-sm text-slate-600">
@@ -50,7 +54,8 @@ export default function HomePage() {
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="text-sm font-medium text-slate-900">
+          <div className="flex items-center gap-2 text-sm font-medium text-slate-900">
+            <Lock className="h-5 w-5 text-emerald-700" />
             Free and confidential
           </div>
           <div className="mt-1 text-sm text-slate-600">
@@ -59,7 +64,8 @@ export default function HomePage() {
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <div className="text-sm font-medium text-slate-900">
+          <div className="flex items-center gap-2 text-sm font-medium text-slate-900">
+            <Sparkle className="h-5 w-5 text-emerald-700" />
             FCA-safe guidance style
           </div>
           <div className="mt-1 text-sm text-slate-600">
