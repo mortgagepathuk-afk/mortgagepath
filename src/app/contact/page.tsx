@@ -1,8 +1,8 @@
-export default function PlaceholderPage() {
+﻿export default function ContactPage() {
   return (
     <div>
-      <h1 className="text-2xl font-semibold">Page Under Construction</h1>
-      <p className="mt-2 text-slate-600">This page is under construction.</p>
+      <h1 className="text-2xl font-semibold">Contact</h1>
+      <p className="mt-2 text-slate-600">Draft coming soon.</p>
     </div>
   );
 }
