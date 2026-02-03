@@ -14,6 +14,34 @@ type SnapshotSummary = {
   nextSteps: string[];
 };
 
+const INPUT_LABELS: Record<string, string> = {
+  buyerType: "Buyer type",
+  propertyPrice: "Property price",
+  deposit: "Deposit",
+  termYears: "Term (years)",
+  illustrativeRate: "Illustrative rate",
+  annualIncome: "Annual income",
+  monthlyCommitments: "Monthly commitments",
+};
+
+const FIGURE_LABELS: Record<string, string> = {
+  loan: "Estimated loan",
+  ltv: "LTV",
+  monthlyPaymentEstimate: "Estimated monthly payment",
+  totalInterestEstimate: "Estimated total interest",
+  incomeMultipleIdea: "Illustrative income multiple (x4.5)",
+};
+
+function humaniseKey(key: string) {
+  // fallback for any unexpected keys: camelCase -> "Camel case"
+  const spaced = key.replace(/([a-z])([A-Z])/g, "$1 $2");
+  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+}
+
+function labelFor(key: string, map: Record<string, string>) {
+  return map[key] || humaniseKey(key);
+}
+
 export default function SnapshotPage() {
   const [step, setStep] = useState<number>(1);
 
@@ -289,7 +317,7 @@ export default function SnapshotPage() {
                   onChange={(e) => setSendEmailCopy(e.target.checked)}
                 />
                 <span>
-                  Email me a copy of my snapshot (v1 - we will enable sending next).
+                  Email me a copy of my snapshot (we will enable sending next).
                 </span>
               </label>
 
@@ -306,7 +334,7 @@ export default function SnapshotPage() {
               </label>
 
               <p className="mt-3 text-xs text-slate-700">
-                MortgagePath is educational only. We do not recommend lenders/products, quote rates, or decide eligibility.
+                Educational guidance only. No lender or product recommendations. No eligibility decisions.
               </p>
             </div>
 
@@ -342,15 +370,20 @@ export default function SnapshotPage() {
           <h2 className="text-lg font-semibold text-emerald-900">
             {summary.headline}
           </h2>
-          <p className="mt-2 text-sm text-slate-700">{summary.disclaimer}</p>
+          <p className="mt-2 text-sm text-slate-700">
+            {summary.disclaimer}
+          </p>
 
           <div className="mt-6 grid gap-4 lg:grid-cols-2">
             <div className="rounded-xl border border-slate-200 p-4">
               <div className="text-sm font-semibold text-emerald-900">Your inputs</div>
-              <ul className="mt-2 space-y-1 text-sm text-slate-800">
+              <ul className="mt-3 space-y-2 text-sm">
                 {Object.entries(summary.inputs).map(([k, v]) => (
-                  <li key={k}>
-                    <span className="font-medium">{k}:</span> {String(v)}
+                  <li key={k} className="text-slate-900">
+                    <span className="font-semibold text-emerald-800">
+                      {labelFor(k, INPUT_LABELS)}:
+                    </span>{" "}
+                    <span className="text-slate-900">{String(v)}</span>
                   </li>
                 ))}
               </ul>
@@ -358,10 +391,13 @@ export default function SnapshotPage() {
 
             <div className="rounded-xl border border-slate-200 p-4">
               <div className="text-sm font-semibold text-emerald-900">Key figures</div>
-              <ul className="mt-2 space-y-1 text-sm text-slate-800">
+              <ul className="mt-3 space-y-2 text-sm">
                 {Object.entries(summary.keyFigures).map(([k, v]) => (
-                  <li key={k}>
-                    <span className="font-medium">{k}:</span> {v}
+                  <li key={k} className="text-slate-900">
+                    <span className="font-semibold text-emerald-800">
+                      {labelFor(k, FIGURE_LABELS)}:
+                    </span>{" "}
+                    <span className="text-slate-900">{v}</span>
                   </li>
                 ))}
               </ul>
@@ -373,7 +409,7 @@ export default function SnapshotPage() {
               <div className="text-sm font-semibold text-emerald-900">
                 How lenders typically assess (educational)
               </div>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-800">
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-800">
                 {summary.howLendersTypicallyAssess.map((x) => (
                   <li key={x}>{x}</li>
                 ))}
@@ -382,7 +418,7 @@ export default function SnapshotPage() {
 
             <div className="rounded-xl border border-slate-200 p-4">
               <div className="text-sm font-semibold text-emerald-900">Next steps</div>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-800">
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-800">
                 {summary.nextSteps.map((x) => (
                   <li key={x}>{x}</li>
                 ))}
