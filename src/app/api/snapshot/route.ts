@@ -34,6 +34,38 @@ function formatGBP(n: number) {
   return n.toLocaleString("en-GB", { style: "currency", currency: "GBP" });
 }
 
+async function logToSheets(payload: Record<string, unknown>) {
+  const url = process.env.SHEETS_WEBHOOK_URL;
+  const secret = process.env.SHEETS_WEBHOOK_SECRET;
+
+  if (!url || !secret) {
+    return { ok: false, error: "Missing SHEETS_WEBHOOK_URL or SHEETS_WEBHOOK_SECRET" };
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
+
+  try {
+    const res = await fetch(`${url}?key=${encodeURIComponent(secret)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) {
+      return { ok: false, error: data.error || `Sheets logging failed (${res.status})` };
+    }
+
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "Sheets logging error" };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 export async function POST(req: Request) {
   try {
     const body = (await req.json()) as Partial<SnapshotPayload>;
@@ -70,6 +102,26 @@ export async function POST(req: Request) {
         ? "Remortgage"
         : "Home mover";
 
+    // Log to Sheets (v1 datastore)
+    const logResult = await logToSheets({
+      timestampISO: new Date().toISOString(),
+      email,
+      buyerType: buyerTypeLabel,
+      propertyPrice,
+      deposit,
+      annualIncome,
+      monthlyCommitments,
+      termYears,
+      illustrativeRate,
+      loan,
+      ltv: Number(ltv.toFixed(2)),
+      monthlyPaymentEstimate: Number(monthly.toFixed(2)),
+      totalInterestEstimate: Number(totalInterest.toFixed(2)),
+      sendEmailCopy: !!body.sendEmailCopy,
+      brokerIntroOptIn: !!body.brokerIntroOptIn,
+      userAgent: req.headers.get("user-agent") || "",
+    });
+
     const summary = {
       headline: "Your educational mortgage snapshot",
       disclaimer:
@@ -101,21 +153,16 @@ export async function POST(req: Request) {
         "Use the calculator to explore payment changes with different rates and terms.",
         "Gather documents: payslips, bank statements, ID, and proof of deposit.",
         "If remortgaging: check your current rate end date and any early repayment charges.",
-        "If you want, complete the full snapshot and opt in for a broker introduction.",
+        "If you want, opt in for a broker introduction (manual handoff).",
       ],
-      meta: {
-        sendEmailCopy: !!body.sendEmailCopy,
-        brokerIntroOptIn: !!body.brokerIntroOptIn,
-      },
     };
 
-    // Next steps (we add later, safely):
-    // - Log to Google Sheets
-    // - Send email copy to user (if sendEmailCopy true)
-    // - Notify you by email (if brokerIntroOptIn true)
-    // - Add server-side AI summary (no product/rate recommendations)
-
-    return NextResponse.json({ ok: true, summary });
+    return NextResponse.json({
+      ok: true,
+      summary,
+      loggedToSheets: logResult.ok,
+      sheetsError: logResult.ok ? null : logResult.error,
+    });
   } catch {
     return NextResponse.json(
       { ok: false, error: "Invalid request." },
