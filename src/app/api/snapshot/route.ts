@@ -34,6 +34,15 @@ function formatGBP(n: number) {
   return n.toLocaleString("en-GB", { style: "currency", currency: "GBP" });
 }
 
+function escapeHtml(s: string) {
+  return s
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
 async function logToSheets(payload: Record<string, unknown>) {
   const url = process.env.SHEETS_WEBHOOK_URL;
   const secret = process.env.SHEETS_WEBHOOK_SECRET;
@@ -66,6 +75,178 @@ async function logToSheets(payload: Record<string, unknown>) {
   }
 }
 
+async function sendResendEmail(opts: {
+  to: string | string[];
+  subject: string;
+  html: string;
+  text: string;
+}) {
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.EMAIL_FROM;
+
+  if (!apiKey || !from) {
+    return { ok: false, error: "Missing RESEND_API_KEY or EMAIL_FROM" };
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 7000);
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from,
+        to: opts.to,
+        subject: opts.subject,
+        html: opts.html,
+        text: opts.text,
+      }),
+      signal: controller.signal,
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      return { ok: false, error: data?.message || `Resend error (${res.status})` };
+    }
+
+    return { ok: true, id: data?.id as string | undefined };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "Resend send error" };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function buildUserEmail(params: {
+  siteUrl: string;
+  buyerTypeLabel: string;
+  inputs: Record<string, string>;
+  keyFigures: Record<string, string>;
+}) {
+  const { siteUrl, buyerTypeLabel, inputs, keyFigures } = params;
+
+  const rows = (obj: Record<string, string>) =>
+    Object.entries(obj)
+      .map(
+        ([k, v]) =>
+          `<tr>
+            <td style="padding:6px 0;color:#065f46;font-weight:700;vertical-align:top">${escapeHtml(k)}:</td>
+            <td style="padding:6px 0;color:#0f172a">${escapeHtml(v)}</td>
+          </tr>`
+      )
+      .join("");
+
+  const html = `
+  <div style="font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;line-height:1.5;color:#0f172a">
+    <h2 style="margin:0 0 10px;color:#064e3b">Your MortgagePath educational snapshot</h2>
+
+    <p style="margin:0 0 14px;color:#334155">
+      Educational guidance only — not mortgage advice, not a quote, and not an eligibility decision.
+      We do not recommend lenders or products.
+    </p>
+
+    <div style="border:1px solid #e2e8f0;border-radius:16px;padding:14px;margin:14px 0;background:#ffffff">
+      <h3 style="margin:0 0 8px;color:#064e3b">Your inputs (${escapeHtml(buyerTypeLabel)})</h3>
+      <table style="width:100%;border-collapse:collapse">${rows(inputs)}</table>
+    </div>
+
+    <div style="border:1px solid #e2e8f0;border-radius:16px;padding:14px;margin:14px 0;background:#ffffff">
+      <h3 style="margin:0 0 8px;color:#064e3b">Key figures (illustrative)</h3>
+      <table style="width:100%;border-collapse:collapse">${rows(keyFigures)}</table>
+      <p style="margin:10px 0 0;color:#64748b;font-size:12px">
+        These figures are illustrative and depend on many factors (lender criteria, your full profile, property details, and current market).
+      </p>
+    </div>
+
+    <p style="margin:14px 0 0;color:#334155">
+      Explore different terms and rates in the calculator:
+      <a href="${escapeHtml(siteUrl)}/calculator" style="color:#047857;font-weight:600">Open calculator</a>
+    </p>
+
+    <p style="margin:14px 0 0;color:#64748b;font-size:12px">
+      Commission disclosure: if you later choose to be introduced to a broker and proceed, MortgagePath may receive a commission.
+    </p>
+  </div>
+  `.trim();
+
+  const text = `
+Your MortgagePath educational snapshot
+
+Educational guidance only — not mortgage advice, not a quote, and not an eligibility decision.
+We do not recommend lenders or products.
+
+Buyer type: ${buyerTypeLabel}
+
+Your inputs:
+${Object.entries(inputs).map(([k, v]) => `- ${k}: ${v}`).join("\n")}
+
+Key figures (illustrative):
+${Object.entries(keyFigures).map(([k, v]) => `- ${k}: ${v}`).join("\n")}
+
+Calculator: ${siteUrl}/calculator
+  `.trim();
+
+  return { html, text };
+}
+
+function buildOwnerNotifyEmail(params: {
+  siteUrl: string;
+  email: string;
+  buyerTypeLabel: string;
+  propertyPrice: string;
+  deposit: string;
+  annualIncome: string;
+  monthlyCommitments: string;
+  termYears: string;
+  illustrativeRate: string;
+}) {
+  const html = `
+  <div style="font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;line-height:1.5;color:#0f172a">
+    <h2 style="margin:0 0 10px;color:#064e3b">Broker introduction requested (MortgagePath)</h2>
+    <p style="margin:0 0 10px;color:#334155">
+      The user explicitly opted in to a broker introduction (manual handoff).
+    </p>
+
+    <div style="border:1px solid #e2e8f0;border-radius:16px;padding:14px;background:#ffffff">
+      <p style="margin:0"><strong style="color:#065f46">Email:</strong> ${escapeHtml(params.email)}</p>
+      <p style="margin:6px 0 0"><strong style="color:#065f46">Buyer type:</strong> ${escapeHtml(params.buyerTypeLabel)}</p>
+      <p style="margin:6px 0 0"><strong style="color:#065f46">Property price:</strong> ${escapeHtml(params.propertyPrice)}</p>
+      <p style="margin:6px 0 0"><strong style="color:#065f46">Deposit:</strong> ${escapeHtml(params.deposit)}</p>
+      <p style="margin:6px 0 0"><strong style="color:#065f46">Annual income:</strong> ${escapeHtml(params.annualIncome)}</p>
+      <p style="margin:6px 0 0"><strong style="color:#065f46">Monthly commitments:</strong> ${escapeHtml(params.monthlyCommitments)}</p>
+      <p style="margin:6px 0 0"><strong style="color:#065f46">Term:</strong> ${escapeHtml(params.termYears)}</p>
+      <p style="margin:6px 0 0"><strong style="color:#065f46">Illustrative rate:</strong> ${escapeHtml(params.illustrativeRate)}</p>
+    </div>
+
+    <p style="margin:14px 0 0;color:#64748b;font-size:12px">
+      Educational guidance only — no lender/product recommendations. Commission disclosure shown at opt-in.
+      Link: ${escapeHtml(params.siteUrl)}/snapshot
+    </p>
+  </div>
+  `.trim();
+
+  const text = `
+Broker introduction requested (MortgagePath)
+
+User opted in to a broker introduction (manual handoff).
+
+Email: ${params.email}
+Buyer type: ${params.buyerTypeLabel}
+Property price: ${params.propertyPrice}
+Deposit: ${params.deposit}
+Annual income: ${params.annualIncome}
+Monthly commitments: ${params.monthlyCommitments}
+Term: ${params.termYears}
+Illustrative rate: ${params.illustrativeRate}
+  `.trim();
+
+  return { html, text };
+}
+
 export async function POST(req: Request) {
   try {
     const body = (await req.json()) as Partial<SnapshotPayload>;
@@ -74,10 +255,7 @@ export async function POST(req: Request) {
     const email = (body.email || "").trim();
 
     if (!buyerType || !email) {
-      return NextResponse.json(
-        { ok: false, error: "Missing buyer type or email." },
-        { status: 400 }
-      );
+      return NextResponse.json({ ok: false, error: "Missing buyer type or email." }, { status: 400 });
     }
 
     const propertyPrice = safeNumber(body.propertyPrice);
@@ -96,13 +274,9 @@ export async function POST(req: Request) {
     const incomeMultipleLoan = annualIncome > 0 ? annualIncome * 4.5 : 0;
 
     const buyerTypeLabel =
-      buyerType === "first_time_buyer"
-        ? "First-time buyer"
-        : buyerType === "remortgage"
-        ? "Remortgage"
-        : "Home mover";
+      buyerType === "first_time_buyer" ? "First-time buyer" :
+      buyerType === "remortgage" ? "Remortgage" : "Home mover";
 
-    // Log to Sheets (v1 datastore)
     const logResult = await logToSheets({
       timestampISO: new Date().toISOString(),
       email,
@@ -157,16 +331,80 @@ export async function POST(req: Request) {
       ],
     };
 
+    const siteUrl = process.env.SITE_URL || "http://localhost:3000";
+    const ownerEmail = process.env.OWNER_NOTIFY_EMAIL;
+
+    let userEmailSent = false;
+    let ownerNotified = false;
+    let emailError: string | null = null;
+
+    if (body.sendEmailCopy) {
+      const { html, text } = buildUserEmail({
+        siteUrl,
+        buyerTypeLabel,
+        inputs: {
+          "Buyer type": summary.inputs.buyerType,
+          "Property price": summary.inputs.propertyPrice,
+          "Deposit": summary.inputs.deposit,
+          "Term (years)": String(summary.inputs.termYears),
+          "Illustrative rate": summary.inputs.illustrativeRate,
+          "Annual income": summary.inputs.annualIncome,
+          "Monthly commitments": summary.inputs.monthlyCommitments,
+        },
+        keyFigures: {
+          "Estimated loan": summary.keyFigures.loan,
+          "LTV": summary.keyFigures.ltv,
+          "Estimated monthly payment": summary.keyFigures.monthlyPaymentEstimate,
+          "Estimated total interest": summary.keyFigures.totalInterestEstimate,
+          "Illustrative income multiple (x4.5)": summary.keyFigures.incomeMultipleIdea,
+        },
+      });
+
+      const r = await sendResendEmail({
+        to: email,
+        subject: "Your MortgagePath educational snapshot",
+        html,
+        text,
+      });
+
+      userEmailSent = r.ok;
+      if (!r.ok) emailError = r.error || "Failed to send user email";
+    }
+
+    if (body.brokerIntroOptIn && ownerEmail) {
+      const { html, text } = buildOwnerNotifyEmail({
+        siteUrl,
+        email,
+        buyerTypeLabel,
+        propertyPrice: summary.inputs.propertyPrice,
+        deposit: summary.inputs.deposit,
+        annualIncome: summary.inputs.annualIncome,
+        monthlyCommitments: summary.inputs.monthlyCommitments,
+        termYears: String(summary.inputs.termYears),
+        illustrativeRate: summary.inputs.illustrativeRate,
+      });
+
+      const r = await sendResendEmail({
+        to: ownerEmail,
+        subject: "Broker intro requested — MortgagePath",
+        html,
+        text,
+      });
+
+      ownerNotified = r.ok;
+      if (!r.ok) emailError = emailError || r.error || "Failed to notify owner";
+    }
+
     return NextResponse.json({
       ok: true,
       summary,
       loggedToSheets: logResult.ok,
       sheetsError: logResult.ok ? null : logResult.error,
+      userEmailSent,
+      ownerNotified,
+      emailError,
     });
   } catch {
-    return NextResponse.json(
-      { ok: false, error: "Invalid request." },
-      { status: 400 }
-    );
+    return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
 }
