@@ -2,6 +2,11 @@
 
 type SnapshotPayload = {
   buyerType: "first_time_buyer" | "remortgage" | "home_mover";
+
+  // NEW (optional)
+  firstName?: string;
+  mobile?: string;
+
   email: string;
 
   propertyPrice: number;
@@ -67,7 +72,8 @@ async function logToSheets(payload: Record<string, unknown>) {
       return { ok: false, error: data.error || `Sheets logging failed (${res.status})` };
     }
 
-    return { ok: true };
+    // If your Apps Script later returns leadId, we won’t break:
+    return { ok: true, leadId: data.leadId as string | undefined };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "Sheets logging error" };
   } finally {
@@ -124,17 +130,22 @@ async function sendResendEmail(opts: {
 function buildUserEmail(params: {
   siteUrl: string;
   buyerTypeLabel: string;
+  firstName?: string;
   inputs: Record<string, string>;
   keyFigures: Record<string, string>;
 }) {
-  const { siteUrl, buyerTypeLabel, inputs, keyFigures } = params;
+  const { siteUrl, buyerTypeLabel, inputs, keyFigures, firstName } = params;
+
+  const greeting = firstName ? `Hi ${firstName},` : "Hi,";
 
   const rows = (obj: Record<string, string>) =>
     Object.entries(obj)
       .map(
         ([k, v]) =>
           `<tr>
-            <td style="padding:6px 0;color:#065f46;font-weight:700;vertical-align:top">${escapeHtml(k)}:</td>
+            <td style="padding:6px 0;color:#065f46;font-weight:700;vertical-align:top">${escapeHtml(
+              k
+            )}:</td>
             <td style="padding:6px 0;color:#0f172a">${escapeHtml(v)}</td>
           </tr>`
       )
@@ -142,6 +153,8 @@ function buildUserEmail(params: {
 
   const html = `
   <div style="font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;line-height:1.5;color:#0f172a">
+    <p style="margin:0 0 10px;color:#064e3b;font-weight:700">${escapeHtml(greeting)}</p>
+
     <h2 style="margin:0 0 10px;color:#064e3b">Your MortgagePath educational snapshot</h2>
 
     <p style="margin:0 0 14px;color:#334155">
@@ -174,6 +187,8 @@ function buildUserEmail(params: {
   `.trim();
 
   const text = `
+${greeting}
+
 Your MortgagePath educational snapshot
 
 Educational guidance only — not mortgage advice, not a quote, and not an eligibility decision.
@@ -182,10 +197,14 @@ We do not recommend lenders or products.
 Buyer type: ${buyerTypeLabel}
 
 Your inputs:
-${Object.entries(inputs).map(([k, v]) => `- ${k}: ${v}`).join("\n")}
+${Object.entries(inputs)
+  .map(([k, v]) => `- ${k}: ${v}`)
+  .join("\n")}
 
 Key figures (illustrative):
-${Object.entries(keyFigures).map(([k, v]) => `- ${k}: ${v}`).join("\n")}
+${Object.entries(keyFigures)
+  .map(([k, v]) => `- ${k}: ${v}`)
+  .join("\n")}
 
 Calculator: ${siteUrl}/calculator
   `.trim();
@@ -196,6 +215,8 @@ Calculator: ${siteUrl}/calculator
 function buildOwnerNotifyEmail(params: {
   siteUrl: string;
   email: string;
+  firstName?: string;
+  mobile?: string;
   buyerTypeLabel: string;
   propertyPrice: string;
   deposit: string;
@@ -212,14 +233,37 @@ function buildOwnerNotifyEmail(params: {
     </p>
 
     <div style="border:1px solid #e2e8f0;border-radius:16px;padding:14px;background:#ffffff">
-      <p style="margin:0"><strong style="color:#065f46">Email:</strong> ${escapeHtml(params.email)}</p>
-      <p style="margin:6px 0 0"><strong style="color:#065f46">Buyer type:</strong> ${escapeHtml(params.buyerTypeLabel)}</p>
-      <p style="margin:6px 0 0"><strong style="color:#065f46">Property price:</strong> ${escapeHtml(params.propertyPrice)}</p>
-      <p style="margin:6px 0 0"><strong style="color:#065f46">Deposit:</strong> ${escapeHtml(params.deposit)}</p>
-      <p style="margin:6px 0 0"><strong style="color:#065f46">Annual income:</strong> ${escapeHtml(params.annualIncome)}</p>
-      <p style="margin:6px 0 0"><strong style="color:#065f46">Monthly commitments:</strong> ${escapeHtml(params.monthlyCommitments)}</p>
-      <p style="margin:6px 0 0"><strong style="color:#065f46">Term:</strong> ${escapeHtml(params.termYears)}</p>
-      <p style="margin:6px 0 0"><strong style="color:#065f46">Illustrative rate:</strong> ${escapeHtml(params.illustrativeRate)}</p>
+      <p style="margin:0"><strong style="color:#065f46">Name:</strong> ${escapeHtml(
+        params.firstName || "—"
+      )}</p>
+      <p style="margin:6px 0 0"><strong style="color:#065f46">Email:</strong> ${escapeHtml(
+        params.email
+      )}</p>
+      <p style="margin:6px 0 0"><strong style="color:#065f46">Mobile:</strong> ${escapeHtml(
+        params.mobile || "—"
+      )}</p>
+
+      <p style="margin:10px 0 0"><strong style="color:#065f46">Buyer type:</strong> ${escapeHtml(
+        params.buyerTypeLabel
+      )}</p>
+      <p style="margin:6px 0 0"><strong style="color:#065f46">Property price:</strong> ${escapeHtml(
+        params.propertyPrice
+      )}</p>
+      <p style="margin:6px 0 0"><strong style="color:#065f46">Deposit:</strong> ${escapeHtml(
+        params.deposit
+      )}</p>
+      <p style="margin:6px 0 0"><strong style="color:#065f46">Annual income:</strong> ${escapeHtml(
+        params.annualIncome
+      )}</p>
+      <p style="margin:6px 0 0"><strong style="color:#065f46">Monthly commitments:</strong> ${escapeHtml(
+        params.monthlyCommitments
+      )}</p>
+      <p style="margin:6px 0 0"><strong style="color:#065f46">Term:</strong> ${escapeHtml(
+        params.termYears
+      )}</p>
+      <p style="margin:6px 0 0"><strong style="color:#065f46">Illustrative rate:</strong> ${escapeHtml(
+        params.illustrativeRate
+      )}</p>
     </div>
 
     <p style="margin:14px 0 0;color:#64748b;font-size:12px">
@@ -234,7 +278,10 @@ Broker introduction requested (MortgagePath)
 
 User opted in to a broker introduction (manual handoff).
 
+Name: ${params.firstName || "—"}
 Email: ${params.email}
+Mobile: ${params.mobile || "—"}
+
 Buyer type: ${params.buyerTypeLabel}
 Property price: ${params.propertyPrice}
 Deposit: ${params.deposit}
@@ -254,8 +301,15 @@ export async function POST(req: Request) {
     const buyerType = body.buyerType;
     const email = (body.email || "").trim();
 
+    // NEW
+    const firstName = (body.firstName || "").trim();
+    const mobile = (body.mobile || "").trim();
+
     if (!buyerType || !email) {
-      return NextResponse.json({ ok: false, error: "Missing buyer type or email." }, { status: 400 });
+      return NextResponse.json(
+        { ok: false, error: "Missing buyer type or email." },
+        { status: 400 }
+      );
     }
 
     const propertyPrice = safeNumber(body.propertyPrice);
@@ -274,11 +328,17 @@ export async function POST(req: Request) {
     const incomeMultipleLoan = annualIncome > 0 ? annualIncome * 4.5 : 0;
 
     const buyerTypeLabel =
-      buyerType === "first_time_buyer" ? "First-time buyer" :
-      buyerType === "remortgage" ? "Remortgage" : "Home mover";
+      buyerType === "first_time_buyer"
+        ? "First-time buyer"
+        : buyerType === "remortgage"
+        ? "Remortgage"
+        : "Home mover";
 
+    // ✅ Sheets now receives firstName + mobile
     const logResult = await logToSheets({
       timestampISO: new Date().toISOString(),
+      firstName: firstName || "",
+      mobile: mobile || "",
       email,
       buyerType: buyerTypeLabel,
       propertyPrice,
@@ -339,18 +399,26 @@ export async function POST(req: Request) {
     let emailError: string | null = null;
 
     if (body.sendEmailCopy) {
+      const userInputs: Record<string, string> = {
+        "Buyer type": summary.inputs.buyerType,
+      };
+
+      // Include name/mobile in the email if provided
+      if (firstName) userInputs["First name"] = firstName;
+      if (mobile) userInputs["Mobile"] = mobile;
+
+      userInputs["Property price"] = summary.inputs.propertyPrice;
+      userInputs["Deposit"] = summary.inputs.deposit;
+      userInputs["Term (years)"] = String(summary.inputs.termYears);
+      userInputs["Illustrative rate"] = summary.inputs.illustrativeRate;
+      userInputs["Annual income"] = summary.inputs.annualIncome;
+      userInputs["Monthly commitments"] = summary.inputs.monthlyCommitments;
+
       const { html, text } = buildUserEmail({
         siteUrl,
         buyerTypeLabel,
-        inputs: {
-          "Buyer type": summary.inputs.buyerType,
-          "Property price": summary.inputs.propertyPrice,
-          "Deposit": summary.inputs.deposit,
-          "Term (years)": String(summary.inputs.termYears),
-          "Illustrative rate": summary.inputs.illustrativeRate,
-          "Annual income": summary.inputs.annualIncome,
-          "Monthly commitments": summary.inputs.monthlyCommitments,
-        },
+        firstName: firstName || undefined,
+        inputs: userInputs,
         keyFigures: {
           "Estimated loan": summary.keyFigures.loan,
           "LTV": summary.keyFigures.ltv,
@@ -375,6 +443,8 @@ export async function POST(req: Request) {
       const { html, text } = buildOwnerNotifyEmail({
         siteUrl,
         email,
+        firstName: firstName || undefined,
+        mobile: mobile || undefined,
         buyerTypeLabel,
         propertyPrice: summary.inputs.propertyPrice,
         deposit: summary.inputs.deposit,
@@ -400,6 +470,7 @@ export async function POST(req: Request) {
       summary,
       loggedToSheets: logResult.ok,
       sheetsError: logResult.ok ? null : logResult.error,
+      leadId: (logResult as any).leadId || null, // safe if Apps Script returns it
       userEmailSent,
       ownerNotified,
       emailError,

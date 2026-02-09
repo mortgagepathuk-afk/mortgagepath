@@ -15,6 +15,8 @@ type SnapshotSummary = {
 };
 
 const INPUT_LABELS: Record<string, string> = {
+  firstName: "First name",
+  mobile: "Mobile",
   buyerType: "Buyer type",
   propertyPrice: "Property price",
   deposit: "Deposit",
@@ -33,7 +35,6 @@ const FIGURE_LABELS: Record<string, string> = {
 };
 
 function humaniseKey(key: string) {
-  // fallback for any unexpected keys: camelCase -> "Camel case"
   const spaced = key.replace(/([a-z])([A-Z])/g, "$1 $2");
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 }
@@ -46,7 +47,9 @@ export default function SnapshotPage() {
   const [step, setStep] = useState<number>(1);
 
   const [buyerType, setBuyerType] = useState<BuyerType>("first_time_buyer");
+  const [firstName, setFirstName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
+  const [mobile, setMobile] = useState<string>("");
 
   const [propertyPrice, setPropertyPrice] = useState<string>("");
   const [deposit, setDeposit] = useState<string>("");
@@ -66,6 +69,10 @@ export default function SnapshotPage() {
 
   const progress = useMemo(() => (step / 3) * 100, [step]);
 
+  const cleanFirstName = useMemo(() => firstName.trim(), [firstName]);
+  const cleanEmail = useMemo(() => email.trim(), [email]);
+  const cleanMobile = useMemo(() => mobile.trim(), [mobile]);
+
   async function submit() {
     setLoading(true);
     setError("");
@@ -77,13 +84,18 @@ export default function SnapshotPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           buyerType,
-          email: email.trim(),
+          firstName: cleanFirstName || undefined, // optional
+          email: cleanEmail,
+          mobile: mobile.trim() || undefined,
+
+
           propertyPrice: Number(propertyPrice.replace(/,/g, "")),
           deposit: Number(deposit.replace(/,/g, "")),
           annualIncome: Number(annualIncome.replace(/,/g, "")),
           monthlyCommitments: Number(monthlyCommitments.replace(/,/g, "")),
           termYears: Number(termYears),
           illustrativeRate: Number(illustrativeRate),
+
           sendEmailCopy,
           brokerIntroOptIn,
         }),
@@ -120,10 +132,7 @@ export default function SnapshotPage() {
           <span className="text-slate-600">Buyer type is question 1</span>
         </div>
         <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100">
-          <div
-            className="h-2 bg-emerald-600"
-            style={{ width: `${progress}%` }}
-          />
+          <div className="h-2 bg-emerald-600" style={{ width: `${progress}%` }} />
         </div>
       </div>
 
@@ -159,28 +168,63 @@ export default function SnapshotPage() {
                       : "rounded-xl border border-slate-200 bg-white p-4 text-left hover:bg-slate-50"
                   }
                 >
-                  <div className="text-sm font-semibold text-slate-900">{o.label}</div>
+                  <div className="text-sm font-semibold text-slate-900">
+                    {o.label}
+                  </div>
                 </button>
               ))}
             </div>
 
             <label className="block">
               <span className="text-sm font-medium text-slate-800">
-                Email (to send your snapshot later)
+                First name (optional)
+              </span>
+              <input
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 outline-none placeholder:text-slate-400 focus:border-emerald-400"
+                placeholder="e.g. Martin"
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+                autoComplete="given-name"
+              />
+            </label>
+
+            <label className="block">
+              <span className="text-sm font-medium text-slate-800">
+                Email (to send your snapshot)
               </span>
               <input
                 className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 outline-none placeholder:text-slate-400 focus:border-emerald-400"
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                autoComplete="email"
               />
+            </label>
+
+            <label className="block">
+              <span className="text-sm font-medium text-slate-800">
+                Mobile (optional)
+              </span>
+              <input
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 outline-none placeholder:text-slate-400 focus:border-emerald-400"
+                placeholder="e.g. 07..."
+                value={mobile}
+                onChange={(e) => setMobile(e.target.value)}
+                inputMode="tel"
+                autoComplete="tel"
+              />
+              <span className="mt-1 block text-xs text-slate-600">
+                Optional — only used if you request a broker introduction.
+              </span>
             </label>
 
             <div className="flex justify-end">
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-emerald-700"
+                disabled={!cleanEmail}
+                className="rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-60"
+                title={!cleanEmail ? "Please enter your email to continue" : undefined}
               >
                 Next
               </button>
@@ -201,7 +245,9 @@ export default function SnapshotPage() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
-                <span className="text-sm font-medium text-slate-800">Property price</span>
+                <span className="text-sm font-medium text-slate-800">
+                  Property price
+                </span>
                 <input
                   inputMode="numeric"
                   className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 outline-none placeholder:text-slate-400 focus:border-emerald-400"
@@ -256,7 +302,9 @@ export default function SnapshotPage() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
-                <span className="text-sm font-medium text-slate-800">Annual gross income</span>
+                <span className="text-sm font-medium text-slate-800">
+                  Annual gross income
+                </span>
                 <input
                   inputMode="numeric"
                   className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 outline-none placeholder:text-slate-400 focus:border-emerald-400"
@@ -316,9 +364,7 @@ export default function SnapshotPage() {
                   checked={sendEmailCopy}
                   onChange={(e) => setSendEmailCopy(e.target.checked)}
                 />
-                <span>
-                  Email me a copy of my snapshot (we will enable sending next).
-                </span>
+                <span>Email me a copy of my snapshot.</span>
               </label>
 
               <label className="mt-3 flex items-start gap-3 text-sm text-slate-800">
@@ -357,9 +403,7 @@ export default function SnapshotPage() {
               </button>
             </div>
 
-            {error ? (
-              <p className="text-sm font-medium text-red-600">{error}</p>
-            ) : null}
+            {error ? <p className="text-sm font-medium text-red-600">{error}</p> : null}
           </div>
         )}
       </section>
@@ -367,17 +411,39 @@ export default function SnapshotPage() {
       {/* Output */}
       {summary ? (
         <section className="rounded-2xl border border-slate-200 bg-white p-6">
-          <h2 className="text-lg font-semibold text-emerald-900">
+          {cleanFirstName ? (
+            <p className="text-sm font-semibold text-emerald-800">
+              Hi {cleanFirstName},
+            </p>
+          ) : null}
+
+          <h2 className="mt-1 text-lg font-semibold text-emerald-900">
             {summary.headline}
           </h2>
-          <p className="mt-2 text-sm text-slate-700">
-            {summary.disclaimer}
-          </p>
+          <p className="mt-2 text-sm text-slate-700">{summary.disclaimer}</p>
 
           <div className="mt-6 grid gap-4 lg:grid-cols-2">
             <div className="rounded-xl border border-slate-200 p-4">
               <div className="text-sm font-semibold text-emerald-900">Your inputs</div>
               <ul className="mt-3 space-y-2 text-sm">
+                {cleanFirstName ? (
+                  <li className="text-slate-900">
+                    <span className="font-semibold text-emerald-800">
+                      {labelFor("firstName", INPUT_LABELS)}:
+                    </span>{" "}
+                    <span className="text-slate-900">{cleanFirstName}</span>
+                  </li>
+                ) : null}
+
+                {cleanMobile ? (
+                  <li className="text-slate-900">
+                    <span className="font-semibold text-emerald-800">
+                      {labelFor("mobile", INPUT_LABELS)}:
+                    </span>{" "}
+                    <span className="text-slate-900">{cleanMobile}</span>
+                  </li>
+                ) : null}
+
                 {Object.entries(summary.inputs).map(([k, v]) => (
                   <li key={k} className="text-slate-900">
                     <span className="font-semibold text-emerald-800">
