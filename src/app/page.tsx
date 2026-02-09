@@ -43,7 +43,7 @@ export default function HomePage() {
 
       {/* Trust bar (with icons) */}
       <section className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="rounded-xl border border-slate-200 bg-emerald-50 p-4">
           <div className="flex items-center gap-2 text-sm font-medium text-slate-900">
             <ShieldCheck className="h-5 w-5 text-emerald-700" />
             No credit score impact
@@ -53,7 +53,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="rounded-xl border border-slate-200 bg-emerald-50 p-4">
           <div className="flex items-center gap-2 text-sm font-medium text-slate-900">
             <Lock className="h-5 w-5 text-emerald-700" />
             Free and confidential
@@ -63,7 +63,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="rounded-xl border border-slate-200 bg-emerald-50 p-4">
           <div className="flex items-center gap-2 text-sm font-medium text-slate-900">
             <Sparkle className="h-5 w-5 text-emerald-700" />
             FCA-safe guidance style
@@ -75,7 +75,7 @@ export default function HomePage() {
       </section>
 
       {/* Inline mini calculator */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+      <section className="rounded-2xl border border-slate-200 bg-emerald-50 p-6 sm:p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-xl font-semibold text-slate-900">
@@ -103,7 +103,7 @@ export default function HomePage() {
 
       {/* Next steps */}
       <section className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+        <div className="rounded-2xl border border-slate-200 bg-emerald-50 p-6">
           <h3 className="text-lg font-semibold text-slate-900">
             Get your free mortgage snapshot
           </h3>
@@ -120,11 +120,11 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6">
+        <div className="rounded-2xl border border-slate-200 bg-emerald-50 p-6">
           <h3 className="text-lg font-semibold text-slate-900">
             Buying a home guide
           </h3>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-slate-400">
             A simple step-by-step overview of the UK buying journey, from deposit to completion.
           </p>
           <div className="mt-4">

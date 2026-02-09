@@ -72,16 +72,16 @@ export default function FullCalculator() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold text-emerald-900">
+        <h1 className="text-2xl font-semibold text-emerald-500">
           UK mortgage calculator
         </h1>
-        <p className="mt-2 text-slate-700">
-          Educational estimates only - not advice, not a quote, and not a decision on eligibility.
+        <p className="mt-2 text-slate-400">
+          Educational estimates only - not advice, not a quote and not a decision on eligibility.
         </p>
       </div>
 
       {/* Inputs */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6">
+      <section className="rounded-2xl border border-slate-200 bg-emerald-50 p-6">
         <h2 className="text-lg font-semibold text-emerald-900">
           Loan and payment inputs
         </h2>
@@ -140,7 +140,7 @@ export default function FullCalculator() {
       </section>
 
       {/* Optional affordability input */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6">
+      <section className="rounded-2xl border border-slate-200 bg-emerald-50 p-6">
         <h2 className="text-lg font-semibold text-emerald-900">
           Optional affordability context (educational)
         </h2>
@@ -163,7 +163,7 @@ export default function FullCalculator() {
       </section>
 
       {/* Results */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6">
+      <section className="rounded-2xl border border-slate-200 bg-emerald-50 p-6">
         <h2 className="text-lg font-semibold text-emerald-900">Results</h2>
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -261,7 +261,7 @@ export default function FullCalculator() {
         </div>
       </section>
 
-      <p className="text-xs text-slate-700">
+      <p className="text-xs text-slate-400">
         Educational guidance only. This calculator does not provide advice, quotes, or eligibility decisions.
         Always verify details with a qualified mortgage adviser.
       </p>

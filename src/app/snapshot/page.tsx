@@ -117,19 +117,19 @@ export default function SnapshotPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold text-emerald-900">
+        <h1 className="text-2xl font-semibold text-emerald-500">
           Free mortgage snapshot
         </h1>
-        <p className="mt-2 text-slate-700">
+        <p className="mt-2 text-slate-400">
           Educational guidance only - not advice. No credit checks. No obligation.
         </p>
       </div>
 
       {/* Progress */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4">
+      <div className="rounded-2xl border border-slate-200 bg-emerald-50 p-4">
         <div className="flex items-center justify-between text-sm">
           <span className="font-medium text-slate-800">Step {step} of 3</span>
-          <span className="text-slate-600">Buyer type is question 1</span>
+          <span className="text-slate-600">Start below</span>
         </div>
         <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100">
           <div className="h-2 bg-emerald-600" style={{ width: `${progress}%` }} />
@@ -137,7 +137,7 @@ export default function SnapshotPage() {
       </div>
 
       {/* Form */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6">
+      <section className="rounded-2xl border border-slate-200 bg-emerald-50 p-6">
         {step === 1 && (
           <div className="space-y-5">
             <div>
