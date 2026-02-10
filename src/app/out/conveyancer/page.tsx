@@ -46,7 +46,7 @@ export default function Page() {
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <a
-            href={canContinue ? conveyancerUrl : undefined}
+            href={canContinue ? "/go/conveyancer" : undefined}
             target="_blank"
             rel="noopener noreferrer nofollow"
             aria-disabled={!canContinue}

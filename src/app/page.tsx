@@ -15,7 +15,7 @@ export default function HomePage() {
           </h1>
 
           <p className="mt-4 text-base text-slate-700 sm:text-lg">
-            Clear, educational guidance to help you understand how mortgages are
+            Clear, free, educational guidance to help you understand how mortgages are
             typically assessed - with no pressure and no obligation.
           </p>
 

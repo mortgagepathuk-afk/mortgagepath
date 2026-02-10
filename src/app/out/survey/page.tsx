@@ -49,7 +49,7 @@ export default function SurveyOutboundPage() {
           </a>
 
           <Link
-            href="/buying-a-home-guide"
+            href={canContinue ? "/go/survey" : undefined}
             className="inline-flex items-center justify-center rounded-full border border-emerald-200 bg-white/70 px-6 py-3 text-base font-medium text-emerald-950 hover:bg-white"
           >
             Back to guide
