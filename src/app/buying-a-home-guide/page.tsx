@@ -41,9 +41,7 @@ function CtaButton({ cta }: { cta: CTA }) {
       >
         {cta.label}
       </Link>
-      {cta.note ? (
-        <p className="text-xs text-slate-700">{cta.note}</p>
-      ) : null}
+      {cta.note ? <p className="text-xs text-slate-700">{cta.note}</p> : null}
     </div>
   );
 }
@@ -85,7 +83,15 @@ function StepCard({ step }: { step: GuideStep }) {
   );
 }
 
-export default function BuyingAHomeGuidePage() {
+export default function BuyingAHomeGuidePage({
+  searchParams,
+}: {
+  searchParams?: { leadId?: string | string[] };
+}) {
+  const leadIdRaw = searchParams?.leadId;
+  const leadId = Array.isArray(leadIdRaw) ? leadIdRaw[0] : leadIdRaw || "";
+  const leadQuery = leadId ? `?leadId=${encodeURIComponent(leadId)}` : "";
+
   const steps: GuideStep[] = [
     {
       id: "step-1",
@@ -98,13 +104,7 @@ export default function BuyingAHomeGuidePage() {
         "Keep a simple buffer (many buyers use 1–3 months of expenses) to avoid feeling stretched after completion.",
         "If gifted deposit: note you’ll usually need a gifted deposit letter and evidence of source of funds.",
       ],
-      ctas: [
-        {
-          label: "Try the calculator",
-          href: "/calculator",
-          variant: "secondary",
-        },
-      ],
+      ctas: [{ label: "Try the calculator", href: "/calculator", variant: "secondary" }],
     },
     {
       id: "step-2",
@@ -129,16 +129,8 @@ export default function BuyingAHomeGuidePage() {
         "Before you commit to anything, it helps to explore payments at different rates/terms (markets move).",
       ],
       ctas: [
-        {
-          label: "Start free mortgage snapshot",
-          href: "/snapshot",
-          variant: "primary",
-        },
-        {
-          label: "Explore the calculator",
-          href: "/calculator",
-          variant: "secondary",
-        },
+        { label: "Start free mortgage snapshot", href: "/snapshot", variant: "primary" },
+        { label: "Explore the calculator", href: "/calculator", variant: "secondary" },
       ],
     },
     {
@@ -166,7 +158,7 @@ export default function BuyingAHomeGuidePage() {
       ctas: [
         {
           label: "Get conveyancing quotes",
-          href: "/out/conveyancer",
+          href: `/go/conveyancer${leadQuery}`,
           variant: "primary",
           note:
             "Optional: If you request a quote via this link, MortgagePath may earn a commission. This helps keep MortgagePath free to use.",
@@ -215,21 +207,6 @@ export default function BuyingAHomeGuidePage() {
                   A basic overview that flags obvious issues, without detailed
                   repair advice.
                 </p>
-                <div className="mt-3 space-y-2 text-sm text-slate-800">
-                  <p>
-                    <span className="font-semibold text-emerald-900">
-                      Best for:
-                    </span>{" "}
-                    newer homes that appear in good order.
-                  </p>
-                  <p>
-                    <span className="font-semibold text-emerald-900">
-                      Good to know:
-                    </span>{" "}
-                    limited detail — you may want Level 2 for more practical
-                    guidance.
-                  </p>
-                </div>
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-white/80 p-4">
@@ -241,21 +218,6 @@ export default function BuyingAHomeGuidePage() {
                   The most common choice for standard homes. Highlights visible
                   problems and gives practical guidance.
                 </p>
-                <div className="mt-3 space-y-2 text-sm text-slate-800">
-                  <p>
-                    <span className="font-semibold text-emerald-900">
-                      Best for:
-                    </span>{" "}
-                    conventional properties (often post-1900, standard
-                    construction).
-                  </p>
-                  <p>
-                    <span className="font-semibold text-emerald-900">
-                      May include:
-                    </span>{" "}
-                    valuation and rebuild cost with some providers (varies).
-                  </p>
-                </div>
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-white/80 p-4">
@@ -269,59 +231,24 @@ export default function BuyingAHomeGuidePage() {
                   The most detailed option, with deeper investigation and more
                   thorough repair commentary.
                 </p>
-                <div className="mt-3 space-y-2 text-sm text-slate-800">
-                  <p>
-                    <span className="font-semibold text-emerald-900">
-                      Best for:
-                    </span>{" "}
-                    older homes, extended/altered properties, or non-standard
-                    construction (e.g., timber frame, thatch).
-                  </p>
-                  <p>
-                    <span className="font-semibold text-emerald-900">
-                      Why choose it:
-                    </span>{" "}
-                    you want maximum detail and fewer surprises.
-                  </p>
-                </div>
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-white/80 p-4">
                 <h4 className="text-lg font-semibold text-slate-950">
                   <span className="font-bold text-emerald-900">Specialist</span>{" "}
-                  <span className="text-slate-950">
-                    — Targeted reports (if needed)
-                  </span>
+                  <span className="text-slate-950">— Targeted reports</span>
                 </h4>
                 <p className="mt-2 text-sm text-slate-700">
                   If something specific is flagged, a targeted specialist report
                   can confirm severity and likely costs.
                 </p>
-                <div className="mt-3 space-y-2 text-sm text-slate-800">
-                  <p>
-                    <span className="font-semibold text-emerald-900">
-                      Examples:
-                    </span>{" "}
-                    damp & timber, roofing, drainage, electrics, subsidence,
-                    structural engineer.
-                  </p>
-                  <p>
-                    <span className="font-semibold text-emerald-900">
-                      Common outcome:
-                    </span>{" "}
-                    survey → specialist follow-up → renegotiate or proceed with
-                    confidence.
-                  </p>
-                </div>
               </div>
             </div>
 
             <p className="mt-4 text-sm text-slate-800">
               <span className="font-semibold text-emerald-900">Tip:</span> If
               you’re unsure, <span className="font-semibold">Level 2</span> is
-              the usual starting point for a standard home. Step up to{" "}
-              <span className="font-semibold">Level 3</span> if the property is
-              older, unusual, or you want deeper detail.
+              the usual starting point for a standard home.
             </p>
           </div>
         </>
@@ -329,7 +256,7 @@ export default function BuyingAHomeGuidePage() {
       ctas: [
         {
           label: "Get survey quotes",
-          href: "/out/survey",
+          href: `/go/survey${leadQuery}`,
           variant: "primary",
           note:
             "Optional: If you request a quote via this link, MortgagePath may earn a commission. This helps keep MortgagePath free to use.",
@@ -379,13 +306,7 @@ export default function BuyingAHomeGuidePage() {
         "Your conveyancer registers the purchase with the Land Registry and handles any Stamp Duty filing (where applicable).",
         "Set up utilities, council tax, and keep copies of key documents for future remortgage/sale.",
       ],
-      ctas: [
-        {
-          label: "Run another snapshot",
-          href: "/snapshot",
-          variant: "secondary",
-        },
-      ],
+      ctas: [{ label: "Run another snapshot", href: "/snapshot", variant: "secondary" }],
     },
   ];
 
@@ -399,8 +320,11 @@ export default function BuyingAHomeGuidePage() {
         </h1>
         <p className="mt-3 max-w-3xl text-base text-slate-800 sm:text-lg">
           A step-by-step overview of the UK buying journey — written as{" "}
-          <span className="font-semibold text-emerald-950">educational guidance only</span>.
-          We don’t recommend specific lenders or mortgage products, and nothing here is an eligibility decision.
+          <span className="font-semibold text-emerald-950">
+            educational guidance only
+          </span>
+          . We don’t recommend specific lenders or mortgage products, and nothing here
+          is an eligibility decision.
         </p>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
