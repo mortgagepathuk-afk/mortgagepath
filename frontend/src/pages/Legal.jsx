@@ -54,8 +54,8 @@ const Legal = () => {
       <h1 className="font-sora mt-3 text-4xl sm:text-5xl font-bold tracking-tight text-[#0B1220]">{c.h}</h1>
       <p className="mt-4 text-[#475569] leading-relaxed">{c.intro}</p>
       <div className="mt-8 space-y-6">
-        {c.sections.map((s, i) => (
-          <div key={i} className="mp-card p-6">
+        {c.sections.map((s) => (
+          <div key={s.h} className="mp-card p-6">
             <h2 className="font-sora text-xl font-semibold text-[#0B1220]">{s.h}</h2>
             <p className="mt-2 text-[#475569] leading-relaxed">{s.b}</p>
           </div>

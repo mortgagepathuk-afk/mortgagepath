@@ -86,6 +86,67 @@ def monthly_repayment(principal: float, annual_rate: float, term_years: int) -> 
     return principal * r * (1 + r) ** n / ((1 + r) ** n - 1)
 
 
+def _affordability_message(loan: float, typical_low: float, typical_high: float, total_income: float) -> str:
+    if total_income == 0:
+        return "Add an income figure to see how lenders typically assess affordability."
+    if loan <= typical_low:
+        return "Your requested loan sits within the lower end of typical income-multiple bands (around 4× combined income)."
+    if loan <= typical_high:
+        return "Your requested loan sits within the typical income-multiple range (around 4–4.75× combined income), though commitments and credit profile also matter."
+    return "Your requested loan is above the band most lenders use for standard income multiples (4–4.75×). A broker can explain options."
+
+
+def _ltv_message(ltv: float) -> str:
+    if ltv <= 60:
+        return "An LTV at or below 60% usually unlocks the broadest range of products and competitive rates."
+    if ltv <= 75:
+        return "An LTV around 60–75% is well within mainstream lender appetite."
+    if ltv <= 85:
+        return "An LTV around 75–85% is common for movers and many first-time buyers."
+    if ltv <= 95:
+        return "An LTV above 85% is achievable but products and rates tend to narrow as LTV rises."
+    return "An LTV above 95% is uncommon and typically requires specialist schemes."
+
+
+def _deposit_message(s: "SnapshotIn", loan: float) -> str:
+    if s.journey == "remortgage":
+        equity = s.property_value - loan
+        equity_pct = (equity / s.property_value * 100) if s.property_value else 0
+        return f"You appear to hold roughly {equity_pct:.0f}% equity in the property. Higher equity usually means more product choice."
+    dep_pct = (s.deposit / s.property_value * 100) if s.property_value else 0
+    if dep_pct < 5:
+        return "A deposit under 5% is below most mainstream lender thresholds."
+    if dep_pct < 10:
+        return f"A {dep_pct:.0f}% deposit is at the 95% LTV band — fewer products but workable."
+    if dep_pct < 15:
+        return f"A {dep_pct:.0f}% deposit puts you around 90% LTV — a common starting point."
+    return f"A {dep_pct:.0f}% deposit gives strong access to mainstream lender products."
+
+
+NEXT_STEPS_MAP = {
+    "first_time_buyer": [
+        "Read the First-Time Buyer Guide to understand the full journey.",
+        "Use the calculator to explore repayment scenarios.",
+        "Consider speaking to a qualified broker before making an offer.",
+    ],
+    "moving_home": [
+        "Check whether porting your existing mortgage may suit you.",
+        "Compare repayment scenarios in the calculator.",
+        "A broker can map remortgage vs. product transfer options.",
+    ],
+    "remortgage": [
+        "Look up your current deal end date and any early repayment charges.",
+        "Review the Remortgage Guide for the typical timeline.",
+        "Compare product transfer vs. open-market remortgage with a broker.",
+    ],
+    "buy_to_let_other": [
+        "BTL and specialist lending have different rules — a broker is usually essential.",
+        "Use the calculator for indicative repayment figures only.",
+        "Review the educational guides for context.",
+    ],
+}
+
+
 def compute_snapshot(s: SnapshotIn) -> dict:
     if s.journey == "remortgage":
         loan = float(s.current_mortgage_balance or max(s.property_value - s.deposit, 0))
@@ -97,71 +158,8 @@ def compute_snapshot(s: SnapshotIn) -> dict:
     total_interest = monthly * s.term_years * 12 - loan if monthly else 0
 
     total_income = s.income_1 + (s.income_2 or 0)
-    # Rough indicative borrowing band (4.0x – 4.75x). Educational only.
     typical_low = total_income * 4.0
     typical_high = total_income * 4.75
-
-    # Affordability commentary
-    if total_income == 0:
-        afford_msg = "Add an income figure to see how lenders typically assess affordability."
-    elif loan <= typical_low:
-        afford_msg = "Your requested loan sits within the lower end of typical income-multiple bands (around 4× combined income)."
-    elif loan <= typical_high:
-        afford_msg = "Your requested loan sits within the typical income-multiple range (around 4–4.75× combined income), though commitments and credit profile also matter."
-    else:
-        afford_msg = "Your requested loan is above the band most lenders use for standard income multiples (4–4.75×). A broker can explain options."
-
-    # LTV commentary
-    if ltv <= 60:
-        ltv_msg = "An LTV at or below 60% usually unlocks the broadest range of products and competitive rates."
-    elif ltv <= 75:
-        ltv_msg = "An LTV around 60–75% is well within mainstream lender appetite."
-    elif ltv <= 85:
-        ltv_msg = "An LTV around 75–85% is common for movers and many first-time buyers."
-    elif ltv <= 95:
-        ltv_msg = "An LTV above 85% is achievable but products and rates tend to narrow as LTV rises."
-    else:
-        ltv_msg = "An LTV above 95% is uncommon and typically requires specialist schemes."
-
-    # Deposit/equity commentary
-    if s.journey == "remortgage":
-        equity = s.property_value - loan
-        equity_pct = (equity / s.property_value * 100) if s.property_value else 0
-        deposit_msg = f"You appear to hold roughly {equity_pct:.0f}% equity in the property. Higher equity usually means more product choice."
-    else:
-        dep_pct = (s.deposit / s.property_value * 100) if s.property_value else 0
-        if dep_pct < 5:
-            deposit_msg = "A deposit under 5% is below most mainstream lender thresholds."
-        elif dep_pct < 10:
-            deposit_msg = f"A {dep_pct:.0f}% deposit is at the 95% LTV band — fewer products but workable."
-        elif dep_pct < 15:
-            deposit_msg = f"A {dep_pct:.0f}% deposit puts you around 90% LTV — a common starting point."
-        else:
-            deposit_msg = f"A {dep_pct:.0f}% deposit gives strong access to mainstream lender products."
-
-    # Next steps
-    next_steps_map = {
-        "first_time_buyer": [
-            "Read the First-Time Buyer Guide to understand the full journey.",
-            "Use the calculator to explore repayment scenarios.",
-            "Consider speaking to a qualified broker before making an offer.",
-        ],
-        "moving_home": [
-            "Check whether porting your existing mortgage may suit you.",
-            "Compare repayment scenarios in the calculator.",
-            "A broker can map remortgage vs. product transfer options.",
-        ],
-        "remortgage": [
-            "Look up your current deal end date and any early repayment charges.",
-            "Review the Remortgage Guide for the typical timeline.",
-            "Compare product transfer vs. open-market remortgage with a broker.",
-        ],
-        "buy_to_let_other": [
-            "BTL and specialist lending have different rules — a broker is usually essential.",
-            "Use the calculator for indicative repayment figures only.",
-            "Review the educational guides for context.",
-        ],
-    }
 
     return {
         "loan_amount": round(loan, 2),
@@ -171,10 +169,10 @@ def compute_snapshot(s: SnapshotIn) -> dict:
         "total_repaid": round(monthly * s.term_years * 12, 2),
         "typical_borrow_low": round(typical_low, 2),
         "typical_borrow_high": round(typical_high, 2),
-        "affordability_comment": afford_msg,
-        "ltv_comment": ltv_msg,
-        "deposit_comment": deposit_msg,
-        "next_steps": next_steps_map[s.journey],
+        "affordability_comment": _affordability_message(loan, typical_low, typical_high, total_income),
+        "ltv_comment": _ltv_message(ltv),
+        "deposit_comment": _deposit_message(s, loan),
+        "next_steps": NEXT_STEPS_MAP[s.journey],
     }
 
 

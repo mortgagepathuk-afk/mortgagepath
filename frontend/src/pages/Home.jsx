@@ -92,7 +92,7 @@ const questions = [
 ];
 
 const Home = () => {
-  useEffect(() => { track("home_view"); }, []);
+  useEffect(() => { track("home_view"); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <>
       <Seo
@@ -193,7 +193,7 @@ const Home = () => {
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
           {questions.map((q, i) => (
-            <div key={i} className="mp-card p-6 mp-card-hover">
+            <div key={q.t} className="mp-card p-6 mp-card-hover">
               <div className="text-[11px] uppercase tracking-widest text-[#10B981]">Topic {i + 1}</div>
               <h3 className="font-sora mt-2 text-lg font-semibold text-[#0B1220]">{q.t}</h3>
               <p className="mt-2 text-sm text-[#475569] leading-relaxed">{q.b}</p>

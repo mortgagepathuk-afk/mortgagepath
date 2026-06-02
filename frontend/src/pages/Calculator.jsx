@@ -48,10 +48,16 @@ const Calculator = () => {
   const [useDirectLoan, setUseDirectLoan] = useState(false);
   const [loanDirect, setLoanDirect] = useState(255000);
 
-  useEffect(() => { track("calculator_view"); }, []);
+  useEffect(() => { track("calculator_view"); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const loan = useDirectLoan ? loanDirect : Math.max(price - deposit, 0);
-  const ltv = useDirectLoan ? 0 : price > 0 ? (loan / price) * 100 : 0;
+
+  const computeLtv = () => {
+    if (useDirectLoan) return 0;
+    if (price <= 0) return 0;
+    return (loan / price) * 100;
+  };
+  const ltv = computeLtv();
   const base = useMemo(() => amortise(loan, rate, term, 0), [loan, rate, term]);
   const withOver = useMemo(() => amortise(loan, rate, term, overpayment), [loan, rate, term, overpayment]);
   const monthsSaved = Math.max(base.monthsToClear - withOver.monthsToClear, 0);

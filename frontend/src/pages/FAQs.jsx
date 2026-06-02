@@ -26,8 +26,8 @@ const FAQs = () => (
 
     <div className="mp-card p-2 sm:p-4 mt-10">
       <Accordion type="single" collapsible className="w-full">
-        {faqs.map((f, i) => (
-          <AccordionItem key={i} value={`item-${i}`} data-testid={`faq-item-${i}`}>
+        {faqs.map((f) => (
+          <AccordionItem key={f.q} value={f.q} data-testid={`faq-item-${f.q}`}>
             <AccordionTrigger className="text-left font-sora text-base sm:text-lg text-[#0B1220] px-4">{f.q}</AccordionTrigger>
             <AccordionContent className="text-[#475569] leading-relaxed px-4 pb-4">{f.a}</AccordionContent>
           </AccordionItem>

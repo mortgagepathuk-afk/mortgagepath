@@ -13,31 +13,50 @@ const journeys = [
   { id: "buy_to_let_other", label: "Buy-to-let / other", desc: "Investment or specialist lending." },
 ];
 
-const Stepper = ({ step }) => {
-  const steps = ["Journey", "Property", "Income", "Email", "Snapshot"];
-  return (
-    <ol className="flex items-center gap-2 text-xs">
-      {steps.map((s, i) => {
-        const active = i + 1 === step;
-        const done = i + 1 < step;
-        return (
-          <li key={s} className="flex items-center gap-2">
-            <span className={`w-7 h-7 rounded-full grid place-items-center font-semibold transition-colors ${done ? "bg-[#0F766E] text-white" : active ? "bg-[#0B5F58] text-white" : "bg-white border border-[#DCE7E3] text-[#475569]"}`}>
-              {done ? <Check className="w-3.5 h-3.5" /> : i + 1}
-            </span>
-            <span className={`hidden sm:inline ${active ? "text-[#0B1220] font-medium" : "text-[#475569]"}`}>{s}</span>
-            {i < steps.length - 1 && <span className="hidden sm:block w-6 h-px bg-[#DCE7E3]" />}
-          </li>
-        );
-      })}
-    </ol>
-  );
+const STEPS = ["Journey", "Property", "Income", "Email", "Snapshot"];
+
+const getStepBubbleClass = (done, active) => {
+  if (done) return "bg-[#0F766E] text-white";
+  if (active) return "bg-[#0B5F58] text-white";
+  return "bg-white border border-[#DCE7E3] text-[#475569]";
+};
+
+const Stepper = ({ step }) => (
+  <ol className="flex items-center gap-2 text-xs">
+    {STEPS.map((s, i) => {
+      const active = i + 1 === step;
+      const done = i + 1 < step;
+      return (
+        <li key={s} className="flex items-center gap-2">
+          <span className={`w-7 h-7 rounded-full grid place-items-center font-semibold transition-colors ${getStepBubbleClass(done, active)}`}>
+            {done ? <Check className="w-3.5 h-3.5" /> : i + 1}
+          </span>
+          <span className={`hidden sm:inline ${active ? "text-[#0B1220] font-medium" : "text-[#475569]"}`}>{s}</span>
+          {i < STEPS.length - 1 && <span className="hidden sm:block w-6 h-px bg-[#DCE7E3]" />}
+        </li>
+      );
+    })}
+  </ol>
+);
+
+const parseFieldValue = (rawValue, type) => {
+  if (type !== "number") return rawValue;
+  if (rawValue === "") return "";
+  return +rawValue;
 };
 
 const Field = ({ label, value, onChange, type = "number", step, testid, hint, placeholder }) => (
   <label className="block">
     <span className="mp-label">{label}</span>
-    <input type={type} step={step} placeholder={placeholder} className="mp-input" value={value ?? ""} onChange={(e) => onChange(type === "number" ? (e.target.value === "" ? "" : +e.target.value) : e.target.value)} data-testid={testid} />
+    <input
+      type={type}
+      step={step}
+      placeholder={placeholder}
+      className="mp-input"
+      value={value ?? ""}
+      onChange={(e) => onChange(parseFieldValue(e.target.value, type))}
+      data-testid={testid}
+    />
     {hint && <span className="mp-help">{hint}</span>}
   </label>
 );
@@ -65,7 +84,7 @@ const Snapshot = () => {
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState(null);
 
-  useEffect(() => { track("snapshot_view"); }, []);
+  useEffect(() => { track("snapshot_view"); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const set = (patch) => setForm((f) => ({ ...f, ...patch }));
   const isRemortgage = form.journey === "remortgage";

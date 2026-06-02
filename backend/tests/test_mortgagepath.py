@@ -85,7 +85,7 @@ def test_contact_valid(client):
                "message": "Hello there, this is a test message."}
     r = client.post(f"{API}/contact", json=payload, timeout=20)
     assert r.status_code == 200
-    assert r.json()["ok"] is True
+    assert r.json()["ok"]
 
 
 def test_contact_missing_fields(client):
@@ -98,7 +98,7 @@ def test_analytics_event(client):
     r = client.post(f"{API}/analytics/event",
                     json={"name": "home_view", "properties": {"src": "test"}}, timeout=10)
     assert r.status_code == 200
-    assert r.json()["ok"] is True
+    assert r.json()["ok"]
 
 
 # CSV export

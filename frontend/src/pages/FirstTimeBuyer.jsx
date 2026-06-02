@@ -369,17 +369,17 @@ const Section = ({ s }) => (
     {s.intro && (
       <p className="mt-3 text-[#475569] leading-relaxed text-[15px]">{s.intro}</p>
     )}
-    {s.paragraphs?.map((p, i) => (
-      <p key={i} className="mt-3 text-[#475569] leading-relaxed text-[15px]">{p}</p>
+    {s.paragraphs?.map((p) => (
+      <p key={p.slice(0, 40)} className="mt-3 text-[#475569] leading-relaxed text-[15px]">{p}</p>
     ))}
     {s.bullets && (
       <ul className="mt-5 space-y-2.5">
-        {s.bullets.map((b, i) => <Bullet key={i}>{b}</Bullet>)}
+        {s.bullets.map((b) => <Bullet key={b.slice(0, 40)}>{b}</Bullet>)}
       </ul>
     )}
     {s.items && (
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
-        {s.items.map((it, i) => <SubItem key={i} {...it} />)}
+        {s.items.map((it) => <SubItem key={it.h} {...it} />)}
       </div>
     )}
     {s.affiliate && <AffiliateSlot a={s.affiliate} />}
