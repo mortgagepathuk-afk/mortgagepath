@@ -15,29 +15,55 @@ const Field = ({ label, value, onChange, type = "number", step, testid, hint }) 
   </label>
 );
 
-const SliderField = ({ label, value, onChange, min, max, step, format, testid, hint }) => (
-  <div className="block sm:col-span-2">
-    <div className="flex items-center justify-between mb-2">
-      <span className="mp-label !mb-0">{label}</span>
-      <span className="font-sora text-sm font-semibold text-[#0B5F58] tabular-nums" data-testid={`${testid}-value`}>{format(value)}</span>
-    </div>
-    <div className="rounded-xl border border-[#DCE7E3] bg-white px-4 py-4">
-      <Slider
-        min={min}
-        max={max}
-        step={step}
-        value={[Number(value) || min]}
-        onValueChange={(v) => onChange(v[0])}
-        data-testid={testid}
-      />
-      <div className="mt-2 flex justify-between text-[11px] text-[#475569] tabular-nums">
-        <span>{format(min)}</span>
-        <span>{format(max)}</span>
+const SliderField = ({ label, value, onChange, min, max, step, unit = "", precision = 0, testid, hint }) => {
+  const clamp = (n) => Math.min(Math.max(n, min), max);
+  const handleInput = (raw) => {
+    if (raw === "" || raw === "-") {
+      onChange(min);
+      return;
+    }
+    const n = Number(raw);
+    if (Number.isNaN(n)) return;
+    onChange(clamp(n));
+  };
+  const displayValue = precision > 0 ? Number(value).toFixed(precision) : value;
+  return (
+    <div className="block sm:col-span-2">
+      <div className="flex items-center justify-between mb-2">
+        <span className="mp-label !mb-0">{label}</span>
+        <div className="inline-flex items-center gap-1 rounded-lg border border-[#DCE7E3] bg-white px-2 py-1">
+          <input
+            type="number"
+            inputMode="decimal"
+            min={min}
+            max={max}
+            step={step}
+            value={displayValue}
+            onChange={(e) => handleInput(e.target.value)}
+            className="w-16 sm:w-20 bg-transparent text-right font-sora text-sm font-semibold text-[#0B5F58] tabular-nums focus:outline-none"
+            data-testid={`${testid}-input`}
+          />
+          {unit && <span className="text-xs font-medium text-[#475569] pr-1" data-testid={`${testid}-value`}>{unit}</span>}
+        </div>
       </div>
+      <div className="rounded-xl border border-[#DCE7E3] bg-white px-4 py-4">
+        <Slider
+          min={min}
+          max={max}
+          step={step}
+          value={[Number(value) || min]}
+          onValueChange={(v) => onChange(v[0])}
+          data-testid={testid}
+        />
+        <div className="mt-2 flex justify-between text-[11px] text-[#475569] tabular-nums">
+          <span>{precision > 0 ? `${Number(min).toFixed(precision)}${unit}` : `${min}${unit ? " " + unit : ""}`}</span>
+          <span>{precision > 0 ? `${Number(max).toFixed(precision)}${unit}` : `${max}${unit ? " " + unit : ""}`}</span>
+        </div>
+      </div>
+      {hint && <span className="mp-help">{hint}</span>}
     </div>
-    {hint && <span className="mp-help">{hint}</span>}
-  </div>
-);
+  );
+};
 
 const Calculator = () => {
   const [price, setPrice] = useState(300000);
@@ -97,10 +123,11 @@ const Calculator = () => {
                 onChange={setRate}
                 min={0}
                 max={14}
-                step={0.05}
-                format={(v) => `${Number(v).toFixed(2)}%`}
+                step={0.1}
+                unit="%"
+                precision={1}
                 testid="calc-rate-slider-a"
-                hint="Drag to explore different rates."
+                hint="Drag or type — explore different rates."
               />
               <SliderField
                 label="Mortgage term"
@@ -109,7 +136,7 @@ const Calculator = () => {
                 min={5}
                 max={40}
                 step={1}
-                format={(v) => `${v} ${v === 1 ? "year" : "years"}`}
+                unit="yrs"
                 testid="calc-term-slider-a"
               />
             </div>
@@ -125,10 +152,11 @@ const Calculator = () => {
                 onChange={setRate}
                 min={0}
                 max={14}
-                step={0.05}
-                format={(v) => `${Number(v).toFixed(2)}%`}
+                step={0.1}
+                unit="%"
+                precision={1}
                 testid="calc-rate-slider-b"
-                hint="Drag to explore different rates."
+                hint="Drag or type — explore different rates."
               />
               <SliderField
                 label="Mortgage term"
@@ -137,7 +165,7 @@ const Calculator = () => {
                 min={5}
                 max={40}
                 step={1}
-                format={(v) => `${v} ${v === 1 ? "year" : "years"}`}
+                unit="yrs"
                 testid="calc-term-slider-b"
               />
             </div>
