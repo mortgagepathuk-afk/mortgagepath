@@ -63,7 +63,7 @@ const MiniCalc = () => {
             <span className="font-sora text-sm font-semibold text-[#0B5F58] tabular-nums" data-testid="mini-calc-rate-value">{rate.toFixed(2)}%</span>
           </div>
           <div className="rounded-xl border border-[#DCE7E3] bg-white px-4 py-3">
-            <Slider min={0} max={14} step={0.1} value={[rate]} onValueChange={(v) => setRate(v[0])} data-testid="mini-calc-rate" />
+            <Slider min={0} max={14} step={0.01} value={[rate]} onValueChange={(v) => setRate(v[0])} data-testid="mini-calc-rate" />
             <div className="mt-1.5 flex justify-between text-[11px] text-[#475569] tabular-nums"><span>0%</span><span>14%</span></div>
           </div>
         </div>

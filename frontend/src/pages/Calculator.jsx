@@ -123,9 +123,9 @@ const Calculator = () => {
                 onChange={setRate}
                 min={0}
                 max={14}
-                step={0.1}
+                step={0.01}
                 unit="%"
-                precision={1}
+                precision={2}
                 testid="calc-rate-slider-a"
                 hint="Drag or type — explore different rates."
               />
@@ -152,9 +152,9 @@ const Calculator = () => {
                 onChange={setRate}
                 min={0}
                 max={14}
-                step={0.1}
+                step={0.01}
                 unit="%"
-                precision={1}
+                precision={2}
                 testid="calc-rate-slider-b"
                 hint="Drag or type — explore different rates."
               />
