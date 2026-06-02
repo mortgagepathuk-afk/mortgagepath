@@ -82,8 +82,8 @@ const Calculator = () => {
                 label="Interest rate"
                 value={rate}
                 onChange={setRate}
-                min={0.5}
-                max={10}
+                min={0}
+                max={14}
                 step={0.05}
                 format={(v) => `${Number(v).toFixed(2)}%`}
                 testid="calc-rate-slider-a"
@@ -110,8 +110,8 @@ const Calculator = () => {
                 label="Interest rate"
                 value={rate}
                 onChange={setRate}
-                min={0.5}
-                max={10}
+                min={0}
+                max={14}
                 step={0.05}
                 format={(v) => `${Number(v).toFixed(2)}%`}
                 testid="calc-rate-slider-b"

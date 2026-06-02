@@ -4,6 +4,7 @@ import ComplianceStrip from "../components/ComplianceStrip";
 import { useEffect, useMemo, useState } from "react";
 import { monthlyRepayment, fmtGBP } from "../lib/calc";
 import { track } from "../lib/api";
+import { Slider } from "../components/ui/slider";
 
 const TrustItem = ({ icon: Icon, children }) => (
   <div className="flex items-center gap-2 text-sm text-white/90">
@@ -45,14 +46,26 @@ const MiniCalc = () => {
           <span className="mp-label">Deposit</span>
           <input type="number" className="mp-input" value={deposit} onChange={(e) => setDeposit(+e.target.value)} data-testid="mini-calc-deposit" />
         </label>
-        <label className="block">
-          <span className="mp-label">Term (years)</span>
-          <input type="number" className="mp-input" value={term} onChange={(e) => setTerm(+e.target.value)} data-testid="mini-calc-term" />
-        </label>
-        <label className="block">
-          <span className="mp-label">Rate %</span>
-          <input type="number" step="0.05" className="mp-input" value={rate} onChange={(e) => setRate(+e.target.value)} data-testid="mini-calc-rate" />
-        </label>
+        <div className="col-span-2">
+          <div className="flex items-center justify-between mb-2">
+            <span className="mp-label !mb-0">Term</span>
+            <span className="font-sora text-sm font-semibold text-[#0B5F58] tabular-nums" data-testid="mini-calc-term-value">{term} {term === 1 ? "year" : "years"}</span>
+          </div>
+          <div className="rounded-xl border border-[#DCE7E3] bg-white px-4 py-3">
+            <Slider min={5} max={40} step={1} value={[term]} onValueChange={(v) => setTerm(v[0])} data-testid="mini-calc-term" />
+            <div className="mt-1.5 flex justify-between text-[11px] text-[#475569] tabular-nums"><span>5 yrs</span><span>40 yrs</span></div>
+          </div>
+        </div>
+        <div className="col-span-2">
+          <div className="flex items-center justify-between mb-2">
+            <span className="mp-label !mb-0">Interest rate</span>
+            <span className="font-sora text-sm font-semibold text-[#0B5F58] tabular-nums" data-testid="mini-calc-rate-value">{rate.toFixed(2)}%</span>
+          </div>
+          <div className="rounded-xl border border-[#DCE7E3] bg-white px-4 py-3">
+            <Slider min={0} max={14} step={0.05} value={[rate]} onValueChange={(v) => setRate(v[0])} data-testid="mini-calc-rate" />
+            <div className="mt-1.5 flex justify-between text-[11px] text-[#475569] tabular-nums"><span>0%</span><span>14%</span></div>
+          </div>
+        </div>
       </div>
       <div className="mt-5 rounded-xl bg-[#F7FAF9] border border-[#DCE7E3] p-4 flex items-center justify-between">
         <div>
