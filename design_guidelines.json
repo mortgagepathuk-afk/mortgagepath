@@ -1,0 +1,96 @@
+{
+  "theme": "light",
+  "archetype": "Organic & Earthy",
+  "brand_name": "MortgagePath",
+  "typography": {
+    "headings": {
+      "font_family": "Sora, sans-serif",
+      "strategy": "Geometric precision with tight tracking to elevate the tech-finance feel without being sterile.",
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#0B1220]",
+      "h2": "text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#0B1220]",
+      "h3": "text-xl sm:text-2xl font-semibold tracking-normal text-[#0B1220]"
+    },
+    "body": {
+      "font_family": "Inter, sans-serif",
+      "strategy": "Highly legible, loose line-height for dense educational reading.",
+      "base": "text-base leading-relaxed text-[#475569]",
+      "small": "text-sm leading-normal text-[#475569]"
+    }
+  },
+  "colors": {
+    "primary": "#0F766E",
+    "primary_dark": "#0B5F58",
+    "accent": "#10B981",
+    "background": "#F7FAF9",
+    "surface": "#FFFFFF",
+    "text_main": "#0B1220",
+    "text_muted": "#475569",
+    "border": "#DCE7E3",
+    "strategy": "Calm, trustworthy green/teal palette. Grounded by dark navy text (#0B1220) to prevent the greens from vibrating. Pale mint background (#F7FAF9) for low eye-strain reading."
+  },
+  "layout_and_spacing": {
+    "philosophy": "Generous spacing. Education requires cognitive breathing room.",
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "section_padding": "py-20 md:py-32",
+    "card_padding": "p-8 md:p-10"
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#0F766E] hover:bg-[#0B5F58] text-white font-medium rounded-full px-6 py-3 transition-colors duration-200",
+      "secondary": "bg-white text-[#0F766E] border border-[#DCE7E3] hover:border-[#0F766E] font-medium rounded-full px-6 py-3 transition-colors duration-200"
+    },
+    "cards": {
+      "base": "bg-white rounded-2xl border border-[#DCE7E3] shadow-[0_8px_30px_rgba(11,18,32,0.04)]",
+      "hover": "hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(11,18,32,0.08)] transition-all duration-300"
+    },
+    "inputs": {
+      "base": "w-full rounded-xl border border-[#DCE7E3] bg-white px-4 py-3 text-[#0B1220] focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 transition-all outline-none"
+    }
+  },
+  "visual_enhancers": {
+    "hero_gradient": "bg-gradient-to-br from-[#0B5F58] via-[#0F766E] to-[#10B981] relative overflow-hidden",
+    "hero_texture": "Mix with a subtle CSS noise overlay to prevent the gradient from looking flat or generic.",
+    "logo": "Clean, text-only wordmark 'MortgagePath'. Font: Sora, font-bold, tracking-tight, text-[#0F766E].",
+    "icons": "Use lucide-react. Simple, rounded line icons (strokeWidth 1.5) in #0F766E or #10B981."
+  },
+  "page_structures": {
+    "home": {
+      "hero": "Teal/Emerald gradient background, white text. Clear H1, subheadline, Primary CTA (e.g., 'Try the Snapshot'). Trust bar directly underneath with logos or compliance checkmarks.",
+      "how_it_works": "3-step horizontal flow on desktop, stacked on mobile. Use simple numbered circles.",
+      "features": "Two large feature cards (Calculator, Snapshot).",
+      "faqs": "Accordion style using Shadcn accordion. Clean bottom borders.",
+      "compliance_strip": "Dark footer or sub-footer banner stating 'Not a broker, comparison site, or regulated advice.' in text-xs or text-sm."
+    },
+    "calculator": "Two-column bento layout on desktop. Left: Inputs (Amount, Term, Rate, Overpayment toggle). Right: Sticky results card with large typography for monthly cost.",
+    "snapshot_form": "Multi-step wizard. Use a progress bar at the top. Single question or tight group of questions per step to reduce cognitive load."
+  },
+  "media": {
+    "image_urls": [
+      {
+        "url": "https://images.pexels.com/photos/31671971/pexels-photo-31671971.jpeg",
+        "category": "hero_background_or_feature",
+        "description": "Elegant brickwork facade with white framed windows in London. Use for First-Time Buyer guide cover or abstract hero backing."
+      },
+      {
+        "url": "https://images.pexels.com/photos/7592743/pexels-photo-7592743.jpeg",
+        "category": "lifestyle_context",
+        "description": "Couple using laptop in modern apartment. Good for 'How it works' or Snapshot form intro."
+      },
+      {
+        "url": "https://images.pexels.com/photos/18729407/pexels-photo-18729407.jpeg",
+        "category": "editorial",
+        "description": "Sunny day on a London street with townhouses. Perfect for Remortgage Guide or educational content headers."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the color palette. Do not invent new shades of teal or gray. Use #F7FAF9 for the body background.",
+    "Ensure the hero gradient is applied as background on the hero section. Text inside the hero must be white for contrast.",
+    "For the logo, do not use an image tag. Render it as text: <span className='font-sora font-bold text-[#0F766E] text-2xl tracking-tight'>MortgagePath</span>.",
+    "Add 'data-testid' to all form inputs, calculator toggles, and buttons.",
+    "For the multi-step Snapshot form, implement local state to track steps (1 to 4 + results).",
+    "Ensure Shadcn components (Accordion, Input, Slider, Switch for overpayments) are styled with #DCE7E3 borders and rounded-xl/2xl radii.",
+    "Compliance messaging is critical. Always include the disclaimer 'MortgagePath is an educational resource, not a regulated advice service' in the footer and beneath primary financial tools.",
+    "Use generous padding. Apply E1 rule of optical breathing room inside bordered cards."
+  ]
+}
