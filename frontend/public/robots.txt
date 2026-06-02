@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Crawl-delay courtesy for smaller crawlers
+Crawl-delay: 1
+
+# Disallow internal/API endpoints (served from a different origin but listed for clarity)
+Disallow: /api/
+
+Sitemap: https://mortgagepath.uk/sitemap.xml
