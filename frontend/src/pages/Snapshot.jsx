@@ -191,15 +191,17 @@ const Snapshot = () => {
             <div className="mt-5 space-y-3">
               <label className="flex gap-3 items-start text-sm text-[#0B1220]">
                 <input type="checkbox" checked={form.consent} onChange={(e) => set({ consent: e.target.checked })} data-testid="snap-consent" className="mt-1 w-4 h-4 accent-[#0F766E]" />
-                <span>I agree to receive my Mortgage Snapshot and understand this is educational guidance only.</span>
+                <span>I understand this is educational information only and not mortgage advice.</span>
               </label>
               <label className="flex gap-3 items-start text-sm text-[#0B1220]">
                 <input type="checkbox" checked={form.broker_optin} onChange={(e) => set({ broker_optin: e.target.checked })} data-testid="snap-broker-optin" className="mt-1 w-4 h-4 accent-[#0F766E]" />
-                <span>I would like to be introduced to a mortgage broker (optional).</span>
+                <span>I would like MortgagePath to introduce me to a mortgage broker.</span>
               </label>
             </div>
             <p className="mt-5 text-xs text-[#475569] leading-relaxed">
-              MortgagePath may receive a commission or referral fee if you choose to be introduced to a broker or partner.
+              <strong className="text-[#0B1220]">Your details will only be shared with a broker if you opt in.</strong>{" "}
+              If you do, MortgagePath may receive a commission or referral fee. This does not affect the educational
+              information we provide.
             </p>
           </div>
         )}

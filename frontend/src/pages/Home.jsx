@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ShieldCheck, Lock, BadgeCheck, Calculator, Sparkles, FileText, Home as HomeIcon, RefreshCw, PiggyBank, ChevronRight } from "lucide-react";
+import { ArrowRight, ShieldCheck, Lock, BadgeCheck, MapPin, Calculator, Sparkles, FileText, Home as HomeIcon, RefreshCw, PiggyBank, ChevronRight } from "lucide-react";
 import ComplianceStrip from "../components/ComplianceStrip";
 import Seo from "../components/Seo";
 import { useEffect, useMemo, useState } from "react";
@@ -96,8 +96,8 @@ const Home = () => {
   return (
     <>
       <Seo
-        title="MortgagePath — UK mortgage education, calculator & free Snapshot"
-        description="MortgagePath helps you understand UK mortgages before you speak to an adviser. Free Mortgage Snapshot, repayment calculator and plain-English guides. Educational only — not regulated advice."
+        title="MortgagePath | Free UK Mortgage Snapshot & Educational Guidance"
+        description="Understand how UK mortgages are typically assessed with MortgagePath's free educational snapshot and calculator. No credit check, no obligation and no regulated advice."
         path="/"
       />
       {/* HERO */}
@@ -108,27 +108,29 @@ const Home = () => {
               <Sparkles className="w-3.5 h-3.5" /> UK mortgage education
             </div>
             <h1 className="font-sora mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05]">
-              Understand UK mortgages — <span className="text-[#A7F3D0]">before</span> you speak to an adviser
+              Your <span className="text-[#A7F3D0]">Path</span> to Mortgage Clarity
             </h1>
             <p className="mt-6 text-base sm:text-lg text-white/85 leading-relaxed max-w-2xl">
-              Clear, educational guidance to help you understand how mortgages are typically assessed —
-              with no pressure and no obligation.
+              AI-powered educational guidance to help you understand how UK mortgages are typically
+              assessed — with no credit checks, no obligation and no pressure.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/snapshot" className="inline-flex items-center gap-2 bg-white text-[#0B5F58] hover:bg-[#F7FAF9] font-semibold rounded-full px-6 py-3 transition-colors" data-testid="hero-cta-snapshot" onClick={() => track("hero_cta_click", { cta: "snapshot" })}>
-                Start free mortgage check <ArrowRight className="w-4 h-4" />
+                Start your free mortgage snapshot <ArrowRight className="w-4 h-4" />
               </Link>
               <Link to="/calculator" className="inline-flex items-center gap-2 bg-transparent text-white border border-white/50 hover:bg-white/10 hover:border-white font-semibold rounded-full px-6 py-3 transition-colors" data-testid="hero-cta-calculator" onClick={() => track("hero_cta_click", { cta: "calculator" })}>
-                Use mortgage calculator
+                Use the mortgage calculator
               </Link>
             </div>
             <p className="mt-4 text-xs text-white/70">Educational guidance only. No credit checks. No obligation.</p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 pt-6 border-t border-white/15">
-              <TrustItem icon={Lock}>No impact on your credit score</TrustItem>
+            <div className="mt-9 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-6 gap-y-3 pt-6 border-t border-white/15">
+              <TrustItem icon={Lock}>No credit score impact</TrustItem>
               <span className="hidden sm:inline w-px h-4 bg-white/20" aria-hidden="true" />
               <TrustItem icon={ShieldCheck}>Free &amp; confidential</TrustItem>
               <span className="hidden sm:inline w-px h-4 bg-white/20" aria-hidden="true" />
-              <TrustItem icon={BadgeCheck}>FCA-aware educational guidance</TrustItem>
+              <TrustItem icon={BadgeCheck}>Educational guidance only</TrustItem>
+              <span className="hidden sm:inline w-px h-4 bg-white/20" aria-hidden="true" />
+              <TrustItem icon={MapPin}>UK mortgage-focused</TrustItem>
             </div>
           </div>
           <div className="lg:col-span-5 mp-rise mp-rise-2">

@@ -18,8 +18,8 @@ const sections = [
     intro:
       "Buying your first home is one of the largest financial decisions you'll make. In the UK the process has several distinct stages — getting financially ready, securing an Agreement in Principle, finding a property, making an offer, applying for a mortgage, instructing a conveyancer, commissioning a survey, exchanging contracts and finally completing.",
     paragraphs: [
-      "This guide walks through every stage in plain English. It explains the difference between the lender's valuation, your conveyancer's legal work, and the surveyor's property inspection — three separate things that often get confused. It also covers schemes such as the Lifetime ISA and Shared Ownership, costs you should budget for, and what happens after completion.",
-      "MortgagePath does not give regulated mortgage advice. The aim of this guide is to give you the context to arrive at a broker or solicitor conversation already understanding the language.",
+      "This guide walks through every stage in plain English: deposit and credit prep, schemes you may qualify for, mortgage applications, conveyancing, surveys, costs to budget for, and what happens on completion day.",
+      "MortgagePath does not give regulated mortgage advice. The aim is to help you arrive at a broker or solicitor conversation already understanding the language.",
     ],
   },
 
@@ -400,9 +400,8 @@ const FirstTimeBuyer = () => (
         The UK home buying process — a first-time buyer's complete guide
       </h1>
       <p className="mt-5 text-[#475569] leading-relaxed text-base sm:text-lg max-w-2xl">
-        A calm, detailed walkthrough of every stage of buying a home in the UK — from preparing your finances to picking up the keys.
-        Written in plain English, with clear separation between the three things people most often confuse: the lender's valuation,
-        the conveyancer's legal work, and the surveyor's property inspection.
+        A plain-English walkthrough of how buying a home in the UK actually works — from getting your finances ready
+        through to picking up the keys. Use it to feel informed before any conversation with a broker, lender or solicitor.
       </p>
       <div className="mt-6 flex flex-wrap gap-2">
         <Pill>Conveyancing</Pill>

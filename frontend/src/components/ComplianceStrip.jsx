@@ -12,7 +12,7 @@ const Row = ({ icon: Icon, h, b }) => (
   </div>
 );
 
-const ComplianceStrip = ({ className = "" }) => (
+const ComplianceStrip = ({ className = "", showStatement = true }) => (
   <div className={`rounded-2xl border border-[#DCE7E3] bg-white p-6 sm:p-7 ${className}`}>
     <div className="grid sm:grid-cols-3 gap-5">
       <Row
@@ -31,6 +31,13 @@ const ComplianceStrip = ({ className = "" }) => (
         b="If you choose a broker introduction, we may receive a referral fee. This is always disclosed."
       />
     </div>
+    {showStatement && (
+      <p className="mt-6 pt-5 border-t border-[#DCE7E3] text-[13px] leading-relaxed text-[#475569]">
+        <strong className="text-[#0B1220]">Important.</strong> MortgagePath provides general educational information only.
+        It is not mortgage advice, financial advice, a mortgage broker, lender or comparison service. We do not recommend
+        specific lenders, products or rates. If you choose to be introduced to a broker, we may receive a commission.
+      </p>
+    )}
   </div>
 );
 
