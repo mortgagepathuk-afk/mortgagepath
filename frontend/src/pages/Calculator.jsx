@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { amortise, fmtGBP } from "../lib/calc";
 import { Calculator as CalcIcon } from "lucide-react";
 import ComplianceStrip from "../components/ComplianceStrip";
+import Microdisclaimer from "../components/Microdisclaimer";
 import { Slider } from "../components/ui/slider";
 import { track } from "../lib/api";
 
@@ -137,6 +138,7 @@ const Calculator = () => {
             <div className="text-sm text-[#475569]">Estimated monthly repayment</div>
             <div className="font-sora text-4xl font-bold text-[#0B5F58]" data-testid="calc-result-monthly">{fmtGBP(withOver.monthlyPayment)}</div>
             {overpayment > 0 && <div className="text-xs text-[#475569] mt-1">includes £{overpayment} monthly overpayment</div>}
+            <Microdisclaimer />
           </div>
           <hr className="my-5 border-[#DCE7E3]" />
           <ul className="space-y-3 text-sm">
@@ -152,7 +154,7 @@ const Calculator = () => {
               <p className="text-sm text-[#0B1220] mt-1">You'd clear the mortgage in about <strong>{withOver.yearsToClear.toFixed(1)} years</strong> ({Math.round(monthsSaved)} months sooner), saving roughly <strong>{fmtGBP(interestSaved)}</strong> in interest.</p>
             </div>
           )}
-          <p className="mt-5 text-xs text-[#475569]">Figures are estimates only and do not represent a mortgage offer.</p>
+          <p className="mt-5 text-xs text-[#475569]">Figures are estimates only and do not represent a mortgage offer, recommendation, or regulated advice.</p>
         </aside>
       </div>
 

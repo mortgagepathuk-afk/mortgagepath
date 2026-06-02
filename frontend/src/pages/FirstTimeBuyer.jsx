@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, Check, Info } from "lucide-react";
 import ComplianceStrip from "../components/ComplianceStrip";
+import GuideMeta from "../components/GuideMeta";
 
 /* -------------------------------------------------------------------------
    First-Time Buyer Guide — comprehensive UK home buying resource.
@@ -403,6 +404,7 @@ const FirstTimeBuyer = () => (
         <Pill>Stamp Duty</Pill>
         <Pill>Schemes &amp; LISAs</Pill>
       </div>
+      <GuideMeta lastReviewed="Feb 2026" readTime="15 min read" />
     </div>
 
     <div className="grid lg:grid-cols-4 gap-8 mt-12">

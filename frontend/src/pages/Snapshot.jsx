@@ -232,6 +232,7 @@ const ResultsView = ({ result, form, emailSent }) => (
       <div className="text-xs uppercase tracking-widest text-white/80">Your Mortgage Snapshot</div>
       <h2 className="font-sora mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Here are the key figures</h2>
       <p className="mt-2 text-white/85 text-sm max-w-2xl leading-relaxed">Based on what you entered, here are the key figures lenders would typically look at. This is educational only.</p>
+      <p className="mt-3 text-xs text-white/75 leading-relaxed max-w-2xl">Educational only — figures are estimates, not a mortgage offer, recommendation, or regulated advice.</p>
       <div className="grid sm:grid-cols-3 gap-4 mt-6">
         <div className="bg-white/10 border border-white/20 rounded-xl p-4">
           <div className="text-xs text-white/80">Estimated mortgage amount</div>

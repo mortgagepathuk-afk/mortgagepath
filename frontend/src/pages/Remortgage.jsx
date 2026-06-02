@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, RefreshCw } from "lucide-react";
 import ComplianceStrip from "../components/ComplianceStrip";
+import GuideMeta from "../components/GuideMeta";
 
 const sections = [
   { id: "what", h: "What is remortgaging?", body: "Remortgaging means switching your existing mortgage to a new product — either with your current lender (a 'product transfer') or with a new lender (a full remortgage)." },
@@ -19,6 +20,7 @@ const Remortgage = () => (
       <div className="text-xs uppercase tracking-widest text-[#0F766E] flex items-center gap-2"><RefreshCw className="w-3.5 h-3.5" /> Educational guide</div>
       <h1 className="font-sora mt-3 text-4xl sm:text-5xl font-bold tracking-tight text-[#0B1220]">Remortgage Guide</h1>
       <p className="mt-4 text-[#475569] leading-relaxed">When to start, how product transfers compare to full remortgages, and how to time things around your current deal.</p>
+      <GuideMeta lastReviewed="Feb 2026" readTime="8 min read" />
     </div>
 
     <div className="grid lg:grid-cols-4 gap-8 mt-10">

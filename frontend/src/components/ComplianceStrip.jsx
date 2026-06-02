@@ -1,13 +1,36 @@
-import { Info } from "lucide-react";
+import { ShieldCheck, BookOpenCheck, Scale } from "lucide-react";
+
+const Row = ({ icon: Icon, h, b }) => (
+  <div className="flex items-start gap-3">
+    <span className="w-8 h-8 rounded-lg bg-[#0F766E]/10 text-[#0F766E] grid place-items-center shrink-0">
+      <Icon className="w-4 h-4" />
+    </span>
+    <div>
+      <div className="text-sm font-semibold text-[#0B1220] font-sora tracking-tight">{h}</div>
+      <div className="text-[13px] text-[#475569] leading-relaxed">{b}</div>
+    </div>
+  </div>
+);
 
 const ComplianceStrip = ({ className = "" }) => (
-  <div className={`rounded-2xl border border-[#DCE7E3] bg-white p-5 sm:p-6 flex gap-4 ${className}`}>
-    <Info className="w-5 h-5 shrink-0 text-[#0F766E] mt-0.5" />
-    <p className="text-sm leading-relaxed text-[#475569]">
-      <strong className="text-[#0B1220]">Educational only.</strong> MortgagePath provides educational guidance only.
-      We do not give regulated mortgage advice, recommend mortgage products, or make lending decisions.
-      If you choose to be introduced to a broker or partner, MortgagePath may receive a commission or referral fee.
-    </p>
+  <div className={`rounded-2xl border border-[#DCE7E3] bg-white p-6 sm:p-7 ${className}`}>
+    <div className="grid sm:grid-cols-3 gap-5">
+      <Row
+        icon={BookOpenCheck}
+        h="Educational only"
+        b="Plain-English explanations. We do not provide regulated mortgage advice or product recommendations."
+      />
+      <Row
+        icon={Scale}
+        h="No credit checks"
+        b="Snapshots and calculators use only what you tell us. Nothing here affects your credit file."
+      />
+      <Row
+        icon={ShieldCheck}
+        h="Clear commission disclosure"
+        b="If you choose a broker introduction, we may receive a referral fee. This is always disclosed."
+      />
+    </div>
   </div>
 );
 

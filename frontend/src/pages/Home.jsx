@@ -117,9 +117,11 @@ const Home = () => {
               </Link>
             </div>
             <p className="mt-4 text-xs text-white/70">Educational guidance only. No credit checks. No obligation.</p>
-            <div className="mt-9 flex flex-wrap gap-6">
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 pt-6 border-t border-white/15">
               <TrustItem icon={Lock}>No impact on your credit score</TrustItem>
+              <span className="hidden sm:inline w-px h-4 bg-white/20" aria-hidden="true" />
               <TrustItem icon={ShieldCheck}>Free &amp; confidential</TrustItem>
+              <span className="hidden sm:inline w-px h-4 bg-white/20" aria-hidden="true" />
               <TrustItem icon={BadgeCheck}>FCA-aware educational guidance</TrustItem>
             </div>
           </div>
