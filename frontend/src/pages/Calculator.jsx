@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { amortise, fmtGBP } from "../lib/calc";
 import { Calculator as CalcIcon } from "lucide-react";
 import ComplianceStrip from "../components/ComplianceStrip";
+import { Slider } from "../components/ui/slider";
 import { track } from "../lib/api";
 
 const Field = ({ label, value, onChange, type = "number", step, testid, hint }) => (
@@ -10,6 +11,30 @@ const Field = ({ label, value, onChange, type = "number", step, testid, hint }) 
     <input type={type} step={step} className="mp-input" value={value} onChange={(e) => onChange(type === "number" ? +e.target.value : e.target.value)} data-testid={testid} />
     {hint && <span className="mp-help">{hint}</span>}
   </label>
+);
+
+const SliderField = ({ label, value, onChange, min, max, step, format, testid, hint }) => (
+  <div className="block sm:col-span-2">
+    <div className="flex items-center justify-between mb-2">
+      <span className="mp-label !mb-0">{label}</span>
+      <span className="font-sora text-sm font-semibold text-[#0B5F58] tabular-nums" data-testid={`${testid}-value`}>{format(value)}</span>
+    </div>
+    <div className="rounded-xl border border-[#DCE7E3] bg-white px-4 py-4">
+      <Slider
+        min={min}
+        max={max}
+        step={step}
+        value={[Number(value) || min]}
+        onValueChange={(v) => onChange(v[0])}
+        data-testid={testid}
+      />
+      <div className="mt-2 flex justify-between text-[11px] text-[#475569] tabular-nums">
+        <span>{format(min)}</span>
+        <span>{format(max)}</span>
+      </div>
+    </div>
+    {hint && <span className="mp-help">{hint}</span>}
+  </div>
 );
 
 const Calculator = () => {
@@ -52,18 +77,56 @@ const Calculator = () => {
           {useDirectLoan ? (
             <div className="grid sm:grid-cols-2 gap-5">
               <Field label="Mortgage amount" value={loanDirect} onChange={setLoanDirect} testid="calc-loan-direct" />
-              <Field label="Interest rate (%)" value={rate} onChange={setRate} step="0.05" testid="calc-rate-a" />
-              <Field label="Mortgage term (years)" value={term} onChange={setTerm} testid="calc-term-a" />
               <Field label="Monthly overpayment (£)" value={overpayment} onChange={setOverpayment} testid="calc-overpayment-a" hint="Optional. See how it changes your term." />
+              <SliderField
+                label="Interest rate"
+                value={rate}
+                onChange={setRate}
+                min={0.5}
+                max={10}
+                step={0.05}
+                format={(v) => `${Number(v).toFixed(2)}%`}
+                testid="calc-rate-slider-a"
+                hint="Drag to explore different rates."
+              />
+              <SliderField
+                label="Mortgage term"
+                value={term}
+                onChange={setTerm}
+                min={5}
+                max={40}
+                step={1}
+                format={(v) => `${v} ${v === 1 ? "year" : "years"}`}
+                testid="calc-term-slider-a"
+              />
             </div>
           ) : (
             <div className="grid sm:grid-cols-2 gap-5">
               <Field label="Property price (£)" value={price} onChange={setPrice} testid="calc-price" />
               <Field label="Deposit (£)" value={deposit} onChange={setDeposit} testid="calc-deposit" />
               <Field label="Mortgage amount (calculated)" value={loan} onChange={() => {}} testid="calc-loan-calc" hint="Property price minus deposit." />
-              <Field label="Interest rate (%)" value={rate} onChange={setRate} step="0.05" testid="calc-rate-b" />
-              <Field label="Mortgage term (years)" value={term} onChange={setTerm} testid="calc-term-b" />
               <Field label="Monthly overpayment (£)" value={overpayment} onChange={setOverpayment} testid="calc-overpayment-b" hint="Optional." />
+              <SliderField
+                label="Interest rate"
+                value={rate}
+                onChange={setRate}
+                min={0.5}
+                max={10}
+                step={0.05}
+                format={(v) => `${Number(v).toFixed(2)}%`}
+                testid="calc-rate-slider-b"
+                hint="Drag to explore different rates."
+              />
+              <SliderField
+                label="Mortgage term"
+                value={term}
+                onChange={setTerm}
+                min={5}
+                max={40}
+                step={1}
+                format={(v) => `${v} ${v === 1 ? "year" : "years"}`}
+                testid="calc-term-slider-b"
+              />
             </div>
           )}
         </div>
