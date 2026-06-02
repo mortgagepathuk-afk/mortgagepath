@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Check, ArrowRight, ArrowLeft, Mail, Sparkles, Loader2 } from "lucide-react";
 import ComplianceStrip from "../components/ComplianceStrip";
+import Seo from "../components/Seo";
 import { toast } from "sonner";
 import { api, track } from "../lib/api";
 import { fmtGBP } from "../lib/calc";
@@ -114,6 +115,11 @@ const Snapshot = () => {
 
   return (
     <div className="mp-container py-14 max-w-4xl">
+      <Seo
+        title="Free Mortgage Snapshot — your key UK mortgage figures"
+        description="Get a free, educational Mortgage Snapshot in under 2 minutes. See your estimated loan, monthly repayment and loan-to-value with plain-English commentary. No credit check, no obligation."
+        path="/snapshot"
+      />
       <div className="text-xs uppercase tracking-widest text-[#0F766E] flex items-center gap-2"><Sparkles className="w-3.5 h-3.5" /> Free Mortgage Snapshot</div>
       <h1 className="font-sora mt-3 text-4xl sm:text-5xl font-bold tracking-tight text-[#0B1220]">Your educational snapshot — in under 2 minutes</h1>
       <p className="mt-4 text-[#475569] leading-relaxed max-w-2xl">A clear explainer of the key figures lenders typically look at. No credit checks. No obligation.</p>

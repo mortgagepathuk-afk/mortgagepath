@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ShieldCheck, Lock, BadgeCheck, Calculator, Sparkles, FileText, Home as HomeIcon, RefreshCw, PiggyBank, ChevronRight } from "lucide-react";
 import ComplianceStrip from "../components/ComplianceStrip";
+import Seo from "../components/Seo";
 import { useEffect, useMemo, useState } from "react";
 import { monthlyRepayment, fmtGBP } from "../lib/calc";
 import { track } from "../lib/api";
@@ -94,6 +95,11 @@ const Home = () => {
   useEffect(() => { track("home_view"); }, []);
   return (
     <>
+      <Seo
+        title="MortgagePath — UK mortgage education, calculator & free Snapshot"
+        description="MortgagePath helps you understand UK mortgages before you speak to an adviser. Free Mortgage Snapshot, repayment calculator and plain-English guides. Educational only — not regulated advice."
+        path="/"
+      />
       {/* HERO */}
       <section className="relative overflow-hidden hero-noise" style={{ background: "linear-gradient(135deg,#0B5F58 0%, #0F766E 50%, #10B981 100%)" }}>
         <div className="mp-container relative py-20 md:py-28 grid lg:grid-cols-12 gap-10 items-center">

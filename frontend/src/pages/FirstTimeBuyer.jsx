@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, Check, Info } from "lucide-react";
 import ComplianceStrip from "../components/ComplianceStrip";
 import GuideMeta from "../components/GuideMeta";
+import Seo from "../components/Seo";
 
 /* -------------------------------------------------------------------------
    First-Time Buyer Guide — comprehensive UK home buying resource.
@@ -387,6 +388,12 @@ const Section = ({ s }) => (
 
 const FirstTimeBuyer = () => (
   <div className="mp-container py-14">
+    <Seo
+      title="First-Time Buyer Guide — the UK home buying process explained"
+      description="The complete UK home buying journey for first-time buyers. Deposits, AIP, affordability, conveyancing, RICS surveys (Level 1, 2, 3), Stamp Duty, exchange and completion — in plain English."
+      path="/first-time-buyer-guide"
+      type="article"
+    />
     <div className="max-w-3xl">
       <Pill><BookOpen className="w-3 h-3" /> Educational guide</Pill>
       <h1 className="font-sora mt-4 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#0B1220] leading-[1.05]">

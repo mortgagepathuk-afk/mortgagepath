@@ -3,6 +3,7 @@ import { amortise, fmtGBP } from "../lib/calc";
 import { Calculator as CalcIcon } from "lucide-react";
 import ComplianceStrip from "../components/ComplianceStrip";
 import Microdisclaimer from "../components/Microdisclaimer";
+import Seo from "../components/Seo";
 import { Slider } from "../components/ui/slider";
 import { track } from "../lib/api";
 
@@ -58,6 +59,11 @@ const Calculator = () => {
 
   return (
     <div className="mp-container py-14">
+      <Seo
+        title="UK Mortgage Calculator with Overpayment"
+        description="Free UK mortgage repayment calculator. Estimate monthly repayments, total interest, loan-to-value and the impact of regular overpayments. Figures are educational estimates only — not a mortgage offer."
+        path="/calculator"
+      />
       <div className="max-w-3xl">
         <div className="text-xs uppercase tracking-widest text-[#0F766E] flex items-center gap-2"><CalcIcon className="w-3.5 h-3.5" /> Mortgage calculator</div>
         <h1 className="font-sora mt-3 text-4xl sm:text-5xl font-bold tracking-tight text-[#0B1220]">Estimate your monthly mortgage payments</h1>

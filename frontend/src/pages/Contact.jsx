@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Mail, Send, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import ComplianceStrip from "../components/ComplianceStrip";
+import Seo from "../components/Seo";
 import { api, track } from "../lib/api";
 
 const Contact = () => {
@@ -29,6 +30,11 @@ const Contact = () => {
 
   return (
     <div className="mp-container py-14 max-w-3xl">
+      <Seo
+        title="Contact MortgagePath"
+        description="Get in touch with MortgagePath. For questions about your mortgage options, use the free Mortgage Snapshot or speak to a qualified adviser. We cannot provide regulated mortgage advice."
+        path="/contact"
+      />
       <div className="text-xs uppercase tracking-widest text-[#0F766E] flex items-center gap-2"><Mail className="w-3.5 h-3.5" /> Contact</div>
       <h1 className="font-sora mt-3 text-4xl sm:text-5xl font-bold tracking-tight text-[#0B1220]">Get in touch</h1>
       <p className="mt-4 text-[#475569] leading-relaxed">

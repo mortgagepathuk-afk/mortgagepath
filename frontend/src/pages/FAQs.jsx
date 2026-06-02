@@ -1,5 +1,6 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../components/ui/accordion";
 import ComplianceStrip from "../components/ComplianceStrip";
+import Seo from "../components/Seo";
 
 const faqs = [
   { q: "Is MortgagePath a broker?", a: "No. MortgagePath is an educational website. We are not a broker, lender, comparison site, or regulated advice service. If you'd like advice, you can opt in to be introduced to a qualified broker." },
@@ -14,6 +15,11 @@ const faqs = [
 
 const FAQs = () => (
   <div className="mp-container py-14 max-w-3xl">
+    <Seo
+      title="Mortgage FAQs — plain-English answers"
+      description="Clear, calm answers to common UK mortgage questions. Is MortgagePath a broker? Does it affect my credit score? Is the Snapshot free? Educational only — not regulated advice."
+      path="/faqs"
+    />
     <div className="text-xs uppercase tracking-widest text-[#0F766E]">FAQs</div>
     <h1 className="font-sora mt-3 text-4xl sm:text-5xl font-bold tracking-tight text-[#0B1220]">Frequently asked questions</h1>
     <p className="mt-4 text-[#475569]">Clear, calm answers — written in plain English.</p>

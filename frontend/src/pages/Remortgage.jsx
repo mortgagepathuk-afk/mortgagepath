@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, RefreshCw } from "lucide-react";
 import ComplianceStrip from "../components/ComplianceStrip";
 import GuideMeta from "../components/GuideMeta";
+import Seo from "../components/Seo";
 
 const sections = [
   { id: "what", h: "What is remortgaging?", body: "Remortgaging means switching your existing mortgage to a new product — either with your current lender (a 'product transfer') or with a new lender (a full remortgage)." },
@@ -16,6 +17,12 @@ const sections = [
 
 const Remortgage = () => (
   <div className="mp-container py-14">
+    <Seo
+      title="UK Remortgage Guide — when to start & what to expect"
+      description="Plain-English UK remortgage guide. Product transfer vs full remortgage, LTV and equity, affordability checks, early repayment charges, valuation and legal work. Educational only."
+      path="/remortgage-guide"
+      type="article"
+    />
     <div className="max-w-3xl">
       <div className="text-xs uppercase tracking-widest text-[#0F766E] flex items-center gap-2"><RefreshCw className="w-3.5 h-3.5" /> Educational guide</div>
       <h1 className="font-sora mt-3 text-4xl sm:text-5xl font-bold tracking-tight text-[#0B1220]">Remortgage Guide</h1>
