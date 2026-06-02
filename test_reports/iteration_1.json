@@ -1,0 +1,31 @@
+{
+  "summary": "Full end-to-end testing of MortgagePath. All 8 backend pytest tests passed (health, snapshot FTB happy path with loan=£270,000/LTV=90, snapshot 400 on no consent, snapshot remortgage uses current_mortgage_balance + equity messaging, contact valid/422 missing, analytics event, CSV export). Frontend: home hero CTAs render, mini-calc updates live (£1,539 -> £2,105 after changing inputs), full Calculator updates live, overpayment input + direct-loan toggle work, FAQs accordion clicks, Contact form submits and clears, Snapshot 4-step wizard completes (FTB results: loan £270,000 / monthly £1,539 / LTV 90.0%), submit button correctly disabled without email+consent, Remortgage journey exposes snap-current-balance, mobile hamburger appears at 390x844 and reveals 7 nav links, /privacy /cookies /terms routes work.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Header (desktop)", "issues": ["The MortgagePath brand logo visually overlaps/runs into the 'Home' nav link (text 'MortgagePathHome' appears glued together). Add spacing/margin between brand and the first nav item."]},
+      {"screen": "Footer legal links", "issues": ["Footer legal links (Privacy/Cookies/Terms) do not have data-testid attributes (e.g. footer-link-privacy) — they exist as plain anchors. The review spec referenced footer-link-* testids; routes still work but testability is reduced."]},
+      {"screen": "Header desktop nav", "issues": ["Desktop nav anchors do not expose data-testid='nav-calculator' / 'nav-faqs' / 'nav-contact' (those testids only appear in mobile menu). Add them on desktop too for consistent automation."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_mortgagepath.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Fix Header spacing so the brand logo does not visually merge with the 'Home' link.",
+    "Add data-testid attributes to desktop nav links (nav-home, nav-calculator, nav-snapshot, nav-first-time-buyer, nav-remortgage, nav-faqs, nav-contact) so they match the IDs used in the mobile menu.",
+    "Add data-testid='footer-link-privacy/cookies/terms' on footer anchors to align with the spec."
+  ],
+  "critical_code_review_comments": [
+    "server.py: CORS middleware is registered AFTER app.include_router(api). FastAPI/Starlette generally requires middleware to be added before the router. Move app.add_middleware(CORSMiddleware,...) above app.include_router(api). Functionally it still works for same-origin previews but can cause CORS issues from other origins.",
+    "Resend SDK call is wrapped in asyncio.to_thread which is correct, but there is no timeout — a slow Resend response will hold the snapshot endpoint. Consider a small timeout.",
+    "/api/snapshot/export has no auth — anyone can download every lead. Mark as admin/protected before production."
+  ],
+  "updated_files": ["/app/backend/tests/test_mortgagepath.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "n/a (no auth)",
+  "seed_data_creation": "Test snapshots / contacts / events were inserted via pytest into MongoDB (test_database). Snapshots use email test@example.com.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend tests live at /app/backend/tests/test_mortgagepath.py and are runnable via pytest. All endpoints currently green. Frontend functionally complete; only minor cosmetic/testability nits remain (header overlap + missing data-testids on desktop nav and footer legal links). Snapshot wizard testids are exactly as the review spec — flow verified end-to-end."
+}

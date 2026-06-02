@@ -1,34 +1,43 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
-}
+/* Page-level helpers used by MortgagePath */
+.App { min-height: 100vh; background: var(--mp-bg); }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
-}
+.mp-container { max-width: 1200px; margin-inline: auto; padding-inline: 1rem; }
+@media (min-width: 640px) { .mp-container { padding-inline: 1.5rem; } }
+@media (min-width: 1024px) { .mp-container { padding-inline: 2rem; } }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.mp-card {
+  background: #fff;
+  border: 1px solid var(--mp-border);
+  border-radius: 1rem;
+  box-shadow: 0 8px 30px rgba(11,18,32,0.04);
 }
+.mp-card-hover { transition: transform .25s ease, box-shadow .25s ease; }
+.mp-card-hover:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(11,18,32,0.08); }
 
-.App-link {
-    color: #61dafb;
+.mp-btn-primary {
+  background: var(--mp-teal); color: #fff;
+  border-radius: 9999px; padding: 0.75rem 1.4rem;
+  font-weight: 600; transition: background .2s ease, transform .15s ease;
+  display: inline-flex; align-items: center; gap: 0.5rem;
 }
+.mp-btn-primary:hover { background: var(--mp-deep); }
+.mp-btn-primary:active { transform: scale(0.98); }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.mp-btn-secondary {
+  background: #fff; color: var(--mp-teal); border: 1px solid var(--mp-border);
+  border-radius: 9999px; padding: 0.75rem 1.4rem;
+  font-weight: 600; transition: border-color .2s ease, color .2s ease;
+  display: inline-flex; align-items: center; gap: 0.5rem;
 }
+.mp-btn-secondary:hover { border-color: var(--mp-teal); color: var(--mp-deep); }
+
+.mp-input {
+  width: 100%; border: 1px solid var(--mp-border); background: #fff;
+  border-radius: 0.75rem; padding: 0.75rem 0.9rem; color: var(--mp-text);
+  outline: none; transition: border-color .15s ease, box-shadow .15s ease;
+  font-family: "Inter", sans-serif;
+}
+.mp-input:focus { border-color: var(--mp-teal); box-shadow: 0 0 0 3px rgba(15,118,110,0.18); }
+
+.mp-label { font-size: 0.85rem; font-weight: 500; color: var(--mp-text); margin-bottom: 0.35rem; display: block; }
+.mp-help { font-size: 0.75rem; color: var(--mp-muted); margin-top: 0.35rem; }
