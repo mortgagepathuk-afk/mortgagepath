@@ -108,11 +108,11 @@ const Home = () => {
               <Sparkles className="w-3.5 h-3.5" /> UK mortgage education
             </div>
             <h1 className="font-sora mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05]">
-              Your <span className="text-[#A7F3D0]">Path</span> to Mortgage Clarity
+              Understand UK mortgages — <span className="text-[#A7F3D0]">before</span> you speak to an adviser
             </h1>
             <p className="mt-6 text-base sm:text-lg text-white/85 leading-relaxed max-w-2xl">
-              AI-powered educational guidance to help you understand how UK mortgages are typically
-              assessed — with no credit checks, no obligation and no pressure.
+              Clear, educational guidance to help you understand how mortgages are typically assessed —
+              with no pressure and no obligation.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/snapshot" className="inline-flex items-center gap-2 bg-white text-[#0B5F58] hover:bg-[#F7FAF9] font-semibold rounded-full px-6 py-3 transition-colors" data-testid="hero-cta-snapshot" onClick={() => track("hero_cta_click", { cta: "snapshot" })}>
