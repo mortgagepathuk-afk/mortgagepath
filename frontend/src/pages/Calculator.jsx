@@ -7,26 +7,89 @@ import Seo from "../components/Seo";
 import { Slider } from "../components/ui/slider";
 import { track } from "../lib/api";
 
-const Field = ({ label, value, onChange, type = "number", step, testid, hint }) => (
-  <label className="block">
-    <span className="mp-label">{label}</span>
-    <input type={type} step={step} className="mp-input" value={value} onChange={(e) => onChange(type === "number" ? +e.target.value : e.target.value)} data-testid={testid} />
-    {hint && <span className="mp-help">{hint}</span>}
-  </label>
-);
+// Smart number-input behaviour: select-all on focus, allow transient empty
+// while typing, clamp to min/max, fall back to a default on blur.
+const useEditableNumber = (value, onChange, { min, max, fallback = 0 } = {}) => {
+  const [text, setText] = useState(String(value ?? ""));
+  const [focused, setFocused] = useState(false);
 
-const SliderField = ({ label, value, onChange, min, max, step, unit = "", precision = 0, testid, hint }) => {
-  const clamp = (n) => Math.min(Math.max(n, min), max);
-  const handleInput = (raw) => {
-    if (raw === "" || raw === "-") {
-      onChange(min);
-      return;
-    }
+  useEffect(() => {
+    if (!focused) setText(String(value ?? ""));
+  }, [value, focused]);
+
+  const clamp = (n) => {
+    let v = n;
+    if (typeof min === "number" && v < min) v = min;
+    if (typeof max === "number" && v > max) v = max;
+    return v;
+  };
+
+  const onTextChange = (e) => {
+    const raw = e.target.value;
+    setText(raw);
+    if (raw === "" || raw === "-" || raw === ".") return;
     const n = Number(raw);
     if (Number.isNaN(n)) return;
     onChange(clamp(n));
   };
-  const displayValue = precision > 0 ? Number(value).toFixed(precision) : value;
+
+  const onFocus = (e) => {
+    setFocused(true);
+    e.target.select();
+  };
+
+  const onBlur = () => {
+    setFocused(false);
+    if (text === "" || Number.isNaN(Number(text))) {
+      setText(String(fallback));
+      onChange(clamp(fallback));
+    }
+  };
+
+  return {
+    displayValue: focused ? text : String(value ?? ""),
+    inputProps: { onChange: onTextChange, onFocus, onBlur },
+  };
+};
+
+const Field = ({ label, value, onChange, type = "number", step, testid, hint, readOnly = false }) => {
+  const { displayValue, inputProps } = useEditableNumber(value, onChange);
+  if (type !== "number" || readOnly) {
+    // Plain text or read-only — no smart behaviour needed
+    return (
+      <label className="block">
+        <span className="mp-label">{label}</span>
+        <input
+          type={type}
+          step={step}
+          className="mp-input"
+          value={value}
+          onChange={(e) => onChange(type === "number" ? +e.target.value : e.target.value)}
+          readOnly={readOnly}
+          data-testid={testid}
+        />
+        {hint && <span className="mp-help">{hint}</span>}
+      </label>
+    );
+  }
+  return (
+    <label className="block">
+      <span className="mp-label">{label}</span>
+      <input
+        type="number"
+        step={step}
+        className="mp-input"
+        value={displayValue}
+        data-testid={testid}
+        {...inputProps}
+      />
+      {hint && <span className="mp-help">{hint}</span>}
+    </label>
+  );
+};
+
+const SliderField = ({ label, value, onChange, min, max, step, unit = "", precision = 0, testid, hint }) => {
+  const { displayValue, inputProps } = useEditableNumber(value, onChange, { min, max, fallback: min });
   return (
     <div className="block sm:col-span-2">
       <div className="flex items-center justify-between mb-2">
@@ -39,9 +102,9 @@ const SliderField = ({ label, value, onChange, min, max, step, unit = "", precis
             max={max}
             step={step}
             value={displayValue}
-            onChange={(e) => handleInput(e.target.value)}
             className="w-16 sm:w-20 bg-transparent text-right font-sora text-sm font-semibold text-[#0B5F58] tabular-nums focus:outline-none"
             data-testid={`${testid}-input`}
+            {...inputProps}
           />
           {unit && <span className="text-xs font-medium text-[#475569] pr-1" data-testid={`${testid}-value`}>{unit}</span>}
         </div>
@@ -121,8 +184,8 @@ const Calculator = () => {
                 label="Interest rate"
                 value={rate}
                 onChange={setRate}
-                min={0}
-                max={14}
+                min={1}
+                max={10}
                 step={0.01}
                 unit="%"
                 precision={2}
@@ -144,14 +207,14 @@ const Calculator = () => {
             <div className="grid sm:grid-cols-2 gap-5">
               <Field label="Property price (£)" value={price} onChange={setPrice} testid="calc-price" />
               <Field label="Deposit (£)" value={deposit} onChange={setDeposit} testid="calc-deposit" />
-              <Field label="Mortgage amount (calculated)" value={loan} onChange={() => {}} testid="calc-loan-calc" hint="Property price minus deposit." />
+              <Field label="Mortgage amount (calculated)" value={loan} onChange={() => {}} testid="calc-loan-calc" hint="Property price minus deposit." readOnly />
               <Field label="Monthly overpayment (£)" value={overpayment} onChange={setOverpayment} testid="calc-overpayment-b" hint="Optional." />
               <SliderField
                 label="Interest rate"
                 value={rate}
                 onChange={setRate}
-                min={0}
-                max={14}
+                min={1}
+                max={10}
                 step={0.01}
                 unit="%"
                 precision={2}
