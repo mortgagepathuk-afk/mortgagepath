@@ -220,7 +220,7 @@ def snapshot_email_html(s: SnapshotIn, r: dict) -> str:
             <p style="margin:0 0 6px 0;font-size:13px;color:#475569;">• <a href="{site}#conveyancer" style="color:#0F766E;">Find a regulated conveyancer</a> for the legal side of buying or remortgaging.</p>
             <p style="margin:0 0 6px 0;font-size:13px;color:#475569;">• <a href="{site}#surveyor" style="color:#0F766E;">Book a RICS surveyor</a> to understand the property's condition.</p>
             <p style="margin:0 0 6px 0;font-size:13px;color:#475569;">• <a href="{site}/first-time-buyer-guide#schemes" style="color:#0F766E;">Open a Lifetime ISA</a> to claim the government's 25% bonus on qualifying first-home savings (partner coming soon).</p>
-            <p style="margin:0 0 6px 0;font-size:13px;color:#475569;">• <a href="{site}/first-time-buyer-guide#energy" style="color:#0F766E;">Switch energy supplier</a> for moving-in savings (partner coming soon).</p>
+            <p style="margin:0 0 6px 0;font-size:13px;color:#475569;">• <a href="{site}/first-time-buyer-guide#energy" style="color:#0F766E;">Switch energy supplier</a> for a joining bonus when moving in (partner coming soon).</p>
             <p style="margin:14px 0 0 0;font-size:11px;color:#94A3B8;line-height:1.6;">MortgagePath provides educational information only and does not provide regulated mortgage advice. MortgagePath may receive a commission or referral fee if you choose to be introduced to a broker or partner. This does not affect the information provided. Affiliate links may earn us a small commission at no extra cost to you.</p>
           </td></tr>
         </table>

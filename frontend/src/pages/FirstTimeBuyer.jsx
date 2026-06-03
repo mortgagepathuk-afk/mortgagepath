@@ -293,8 +293,8 @@ const sections = [
     ],
     affiliate: {
       id: "energy",
-      title: "Find a green energy supplier",
-      desc: "Affiliate partner space — switching supplier on day one is one of the easier wins. We'll add a recommended UK energy partner here soon.",
+      title: "Energy supplier with a joining bonus",
+      desc: "Affiliate partner space — we'll add a UK energy supplier here soon that offers a sign-up bonus for MortgagePath users.",
     },
   },
 
