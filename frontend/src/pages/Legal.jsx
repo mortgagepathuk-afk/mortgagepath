@@ -11,7 +11,7 @@ const content = {
       { h: "How we use it", b: "To generate and email your Snapshot, to remember your preferences, to improve content and accuracy, and (only if you opt in) to introduce you to a regulated mortgage broker or partner." },
       { h: "Where we store it", b: "Snapshot submissions are stored securely in our database. We may export summary records to internal spreadsheets or partner systems where you have opted in." },
       { h: "Email", b: "We send Snapshot results by email via a transactional email provider. We do not sell or rent your email address." },
-      { h: "Affiliate links", b: "Some links to partners (e.g. conveyancers, surveyors, Octopus Energy) are affiliate links. We may earn a small commission at no extra cost to you." },
+      { h: "Affiliate links", b: "Some links to partners (e.g. conveyancers, surveyors, Lifetime ISA providers, energy suppliers) are affiliate links. We may earn a small commission at no extra cost to you." },
       { h: "Your rights", b: "You can request access, correction or deletion of your data at any time by contacting us via the Contact page." },
     ],
   },

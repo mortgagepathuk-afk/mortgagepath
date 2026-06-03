@@ -65,6 +65,11 @@ const sections = [
         b: "Each devolved nation has its own programmes (e.g. LIFT in Scotland, Help to Buy Wales, Co-Ownership NI). Eligibility and property price caps differ — check the relevant national portal.",
       },
     ],
+    affiliate: {
+      id: "lifetime-isa",
+      title: "Open a Lifetime ISA",
+      desc: "Affiliate partner space — a recommended UK Lifetime ISA provider will be added here soon. The government adds a 25% bonus (up to £1,000/year) on qualifying first-home savings.",
+    },
   },
 
   {
@@ -288,10 +293,8 @@ const sections = [
     ],
     affiliate: {
       id: "energy",
-      title: "Octopus Energy",
-      desc: "Switch to Octopus Energy and you may receive £50 credit when you sign up.",
-      href: "https://share.octopus.energy/",
-      cta: "Visit Octopus Energy",
+      title: "Find a green energy supplier",
+      desc: "Affiliate partner space — switching supplier on day one is one of the easier wins. We'll add a recommended UK energy partner here soon.",
     },
   },
 
