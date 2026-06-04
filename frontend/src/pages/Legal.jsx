@@ -17,11 +17,12 @@ const content = {
   },
   cookies: {
     h: "Cookie Policy",
-    intro: "We use a small number of strictly-necessary cookies to keep the site running. Analytics cookies only load after you give consent.",
+    intro: "MortgagePath uses a small number of strictly-necessary cookies to keep the site working. Optional analytics cookies (Google Analytics 4) only load after you accept them.",
     sections: [
-      { h: "Strictly necessary", b: "These are required for the site to function (e.g. remembering your form progress)." },
-      { h: "Analytics", b: "If enabled, we use Google Analytics 4 to understand aggregated, non-identifying usage. This only runs once you accept analytics cookies." },
-      { h: "Managing cookies", b: "You can clear or block cookies in your browser settings at any time." },
+      { h: "Strictly necessary", b: "These keep the site functioning — for example, remembering your form progress and your cookie preferences. They cannot be turned off." },
+      { h: "Analytics (Google Analytics 4)", b: "If you accept, we load Google Analytics 4 (measurement ID G-WGWT44HQSP) to understand aggregated, anonymised usage of MortgagePath. IP anonymisation is enabled. No data is sent to Google before you accept. Google may set its own cookies (_ga, _ga_*) once analytics is enabled." },
+      { h: "Changing your choice", b: "Your preference is stored locally in your browser. To change it, clear MortgagePath cookies/local storage in your browser settings — the consent banner will reappear on your next visit so you can choose again." },
+      { h: "Opting out of Google Analytics", b: "You can also install Google's official Analytics Opt-out browser add-on at https://tools.google.com/dlpage/gaoptout to block Google Analytics on every site you visit." },
     ],
   },
   terms: {
