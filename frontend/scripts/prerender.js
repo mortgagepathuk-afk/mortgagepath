@@ -84,6 +84,61 @@ const buildRouteContent = (route, meta) => {
   return inner;
 };
 
+// ---------- Structured data (JSON-LD) ----------
+const BUILD_ISO = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
+const GUIDE_PUBLISHED = "2026-02-15"; // initial publish date for the guides
+
+const orgRef = {
+  "@type": "Organization",
+  name: SHARED.brand,
+  url: BASE_URL,
+};
+
+const buildJsonLd = (route, meta, url) => {
+  const blocks = [];
+
+  if (["/first-time-buyer-guide", "/remortgage-guide"].includes(route)) {
+    blocks.push({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: meta.h1,
+      description: meta.description,
+      datePublished: GUIDE_PUBLISHED,
+      dateModified: BUILD_ISO,
+      author: orgRef,
+      publisher: orgRef,
+      mainEntityOfPage: { "@type": "WebPage", "@id": url },
+      inLanguage: "en-GB",
+    });
+  }
+
+  if (route === "/faqs") {
+    blocks.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: FAQS.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    });
+  }
+
+  if (route === "/") {
+    blocks.push({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: SHARED.brand,
+      url: BASE_URL,
+      inLanguage: "en-GB",
+    });
+  }
+
+  return blocks
+    .map((b) => `<script type="application/ld+json">${JSON.stringify(b)}</script>`)
+    .join("");
+};
+
 // ---------- HTML transform ----------
 const template = fs.readFileSync(tplPath, "utf8");
 
@@ -124,6 +179,10 @@ const buildHtmlFor = (route, meta) => {
   ogReplace("og:url", url);
   twReplace("twitter:title", meta.title);
   twReplace("twitter:description", meta.description);
+
+  // Inject JSON-LD structured data (Article / FAQPage / WebSite) before </head>.
+  const jsonLd = buildJsonLd(route, meta, url);
+  if (jsonLd) html = html.replace("</head>", `${jsonLd}</head>`);
 
   // Inject prerendered content into #root so it's in the raw HTML source.
   // React/createRoot will replace this on mount.
