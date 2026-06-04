@@ -53,16 +53,16 @@ const useEditableNumber = (value, onChange, { min, max, fallback = 0 } = {}) => 
   };
 };
 
-const Field = ({ label, value, onChange, type = "number", step, testid, hint, readOnly = false }) => {
+const Field = ({ label, value, onChange, type = "number", step, testid, hint, readOnly = false, placeholder }) => {
   const { displayValue, inputProps } = useEditableNumber(value, onChange);
   if (type !== "number" || readOnly) {
-    // Plain text or read-only — no smart behaviour needed
     return (
       <label className="block">
         <span className="mp-label">{label}</span>
         <input
           type={type}
           step={step}
+          placeholder={placeholder}
           className="mp-input"
           value={value}
           onChange={(e) => onChange(type === "number" ? +e.target.value : e.target.value)}
@@ -79,6 +79,7 @@ const Field = ({ label, value, onChange, type = "number", step, testid, hint, re
       <input
         type="number"
         step={step}
+        placeholder={placeholder}
         className="mp-input"
         value={displayValue}
         data-testid={testid}
@@ -130,29 +131,33 @@ const SliderField = ({ label, value, onChange, min, max, step, unit = "", precis
 };
 
 const Calculator = () => {
-  const [price, setPrice] = useState(300000);
-  const [deposit, setDeposit] = useState(45000);
+  const [price, setPrice] = useState("");
+  const [deposit, setDeposit] = useState("");
   const [rate, setRate] = useState(4.75);
   const [term, setTerm] = useState(25);
-  const [overpayment, setOverpayment] = useState(0);
+  const [overpayment, setOverpayment] = useState("");
   const [useDirectLoan, setUseDirectLoan] = useState(false);
-  const [loanDirect, setLoanDirect] = useState(255000);
+  const [loanDirect, setLoanDirect] = useState("");
 
   useEffect(() => { track("calculator_view"); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const loan = useDirectLoan ? loanDirect : Math.max(price - deposit, 0);
+  const priceNum = Number(price) || 0;
+  const depositNum = Number(deposit) || 0;
+  const overpaymentNum = Number(overpayment) || 0;
+  const loanDirectNum = Number(loanDirect) || 0;
+  const loan = useDirectLoan ? loanDirectNum : Math.max(priceNum - depositNum, 0);
 
   const computeLtv = () => {
     if (useDirectLoan) return 0;
-    if (price <= 0) return 0;
-    return (loan / price) * 100;
+    if (priceNum <= 0) return 0;
+    return (loan / priceNum) * 100;
   };
   const ltv = computeLtv();
   // amortise is a pure imported helper — stable across renders.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const base = useMemo(() => amortise(loan, rate, term, 0), [loan, rate, term]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const withOver = useMemo(() => amortise(loan, rate, term, overpayment), [loan, rate, term, overpayment]);
+  const withOver = useMemo(() => amortise(loan, rate, term, overpaymentNum), [loan, rate, term, overpaymentNum]);
   const monthsSaved = Math.max(base.monthsToClear - withOver.monthsToClear, 0);
   const interestSaved = Math.max(base.totalInterest - withOver.totalInterest, 0);
 
@@ -182,8 +187,8 @@ const Calculator = () => {
           </div>
           {useDirectLoan ? (
             <div className="grid sm:grid-cols-2 gap-5">
-              <Field label="Mortgage amount" value={loanDirect} onChange={setLoanDirect} testid="calc-loan-direct" />
-              <Field label="Monthly overpayment (£)" value={overpayment} onChange={setOverpayment} testid="calc-overpayment-a" hint="Optional. See how it changes your term." />
+              <Field label="Mortgage amount" value={loanDirect} onChange={setLoanDirect} testid="calc-loan-direct" placeholder="e.g. 255,000" />
+              <Field label="Monthly overpayment (£)" value={overpayment} onChange={setOverpayment} testid="calc-overpayment-a" hint="Optional. See how it changes your term." placeholder="0" />
               <SliderField
                 label="Interest rate"
                 value={rate}
@@ -209,10 +214,10 @@ const Calculator = () => {
             </div>
           ) : (
             <div className="grid sm:grid-cols-2 gap-5">
-              <Field label="Property price (£)" value={price} onChange={setPrice} testid="calc-price" />
-              <Field label="Deposit (£)" value={deposit} onChange={setDeposit} testid="calc-deposit" />
-              <Field label="Mortgage amount (calculated)" value={loan} onChange={() => {}} testid="calc-loan-calc" hint="Property price minus deposit." readOnly />
-              <Field label="Monthly overpayment (£)" value={overpayment} onChange={setOverpayment} testid="calc-overpayment-b" hint="Optional." />
+              <Field label="Property price (£)" value={price} onChange={setPrice} testid="calc-price" placeholder="e.g. 300,000" />
+              <Field label="Deposit (£)" value={deposit} onChange={setDeposit} testid="calc-deposit" placeholder="e.g. 30,000" />
+              <Field label="Mortgage amount (calculated)" value={loan || ""} onChange={() => {}} testid="calc-loan-calc" hint="Property price minus deposit." readOnly placeholder="—" />
+              <Field label="Monthly overpayment (£)" value={overpayment} onChange={setOverpayment} testid="calc-overpayment-b" hint="Optional." placeholder="0" />
               <SliderField
                 label="Interest rate"
                 value={rate}

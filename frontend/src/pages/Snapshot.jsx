@@ -63,15 +63,15 @@ const Field = ({ label, value, onChange, type = "number", step, testid, hint, pl
 
 const initialForm = {
   journey: "first_time_buyer",
-  property_value: 300000,
-  deposit: 30000,
-  current_mortgage_balance: 0,
+  property_value: "",
+  deposit: "",
+  current_mortgage_balance: "",
   term_years: 25,
   interest_rate: 4.75,
-  income_1: 45000,
-  income_2: 0,
-  monthly_commitments: 250,
-  dependants: 0,
+  income_1: "",
+  income_2: "",
+  monthly_commitments: "",
+  dependants: "",
   notes: "",
   email: "",
   consent: false,
@@ -175,10 +175,10 @@ const Snapshot = () => {
           <div className="mt-8">
             <h2 className="font-sora text-2xl font-semibold text-[#0B1220]">Property and {isRemortgage ? "equity" : "deposit"}</h2>
             <div className="grid sm:grid-cols-2 gap-5 mt-5">
-              <Field label="Estimated property price (£)" value={form.property_value} onChange={(v) => set({ property_value: v })} testid="snap-property-value" />
-              <Field label={isRemortgage ? "Current equity (£)" : "Deposit (£)"} value={form.deposit} onChange={(v) => set({ deposit: v })} testid="snap-deposit" />
+              <Field label="Estimated property price (£)" value={form.property_value} onChange={(v) => set({ property_value: v })} testid="snap-property-value" placeholder="e.g. 300,000" />
+              <Field label={isRemortgage ? "Current equity (£)" : "Deposit (£)"} value={form.deposit} onChange={(v) => set({ deposit: v })} testid="snap-deposit" placeholder="e.g. 30,000" />
               {isRemortgage && (
-                <Field label="Current mortgage balance (£)" value={form.current_mortgage_balance} onChange={(v) => set({ current_mortgage_balance: v })} testid="snap-current-balance" />
+                <Field label="Current mortgage balance (£)" value={form.current_mortgage_balance} onChange={(v) => set({ current_mortgage_balance: v })} testid="snap-current-balance" placeholder="e.g. 180,000" />
               )}
               <Field label="Desired mortgage term (years)" value={form.term_years} onChange={(v) => set({ term_years: v })} testid="snap-term" hint="Most UK mortgages run 25–35 years." />
               <Field label="Estimated interest rate (%)" value={form.interest_rate} onChange={(v) => set({ interest_rate: v })} step="0.05" testid="snap-rate" hint="A sensible default — edit if you have a known quote." />
@@ -190,10 +190,10 @@ const Snapshot = () => {
           <div className="mt-8">
             <h2 className="font-sora text-2xl font-semibold text-[#0B1220]">Income and commitments</h2>
             <div className="grid sm:grid-cols-2 gap-5 mt-5">
-              <Field label="Applicant 1 — annual income (£)" value={form.income_1} onChange={(v) => set({ income_1: v })} testid="snap-income-1" />
-              <Field label="Applicant 2 — annual income (£, optional)" value={form.income_2} onChange={(v) => set({ income_2: v })} testid="snap-income-2" />
-              <Field label="Monthly credit commitments (£)" value={form.monthly_commitments} onChange={(v) => set({ monthly_commitments: v })} testid="snap-commitments" hint="Loans, credit cards, car finance." />
-              <Field label="Dependants" value={form.dependants} onChange={(v) => set({ dependants: v })} testid="snap-dependants" />
+              <Field label="Applicant 1 — annual income (£)" value={form.income_1} onChange={(v) => set({ income_1: v })} testid="snap-income-1" placeholder="e.g. 45,000" />
+              <Field label="Applicant 2 — annual income (£, optional)" value={form.income_2} onChange={(v) => set({ income_2: v })} testid="snap-income-2" placeholder="0" />
+              <Field label="Monthly credit commitments (£)" value={form.monthly_commitments} onChange={(v) => set({ monthly_commitments: v })} testid="snap-commitments" hint="Loans, credit cards, car finance." placeholder="0" />
+              <Field label="Dependants" value={form.dependants} onChange={(v) => set({ dependants: v })} testid="snap-dependants" placeholder="0" />
               <label className="block sm:col-span-2">
                 <span className="mp-label">Any major known issues? (optional)</span>
                 <textarea className="mp-input" rows={3} value={form.notes} onChange={(e) => set({ notes: e.target.value })} placeholder="e.g. recent IVA, planned career break" data-testid="snap-notes" />
