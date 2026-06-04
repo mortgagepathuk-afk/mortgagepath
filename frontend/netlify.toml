@@ -1,0 +1,46 @@
+# Hedge config for Netlify-compatible hosts (some Emergent stacks may honour it).
+[build]
+  publish = "build"
+
+[[redirects]]
+  from = "/calculator"
+  to = "/calculator/index.html"
+  status = 200
+[[redirects]]
+  from = "/snapshot"
+  to = "/snapshot/index.html"
+  status = 200
+[[redirects]]
+  from = "/first-time-buyer-guide"
+  to = "/first-time-buyer-guide/index.html"
+  status = 200
+[[redirects]]
+  from = "/remortgage-guide"
+  to = "/remortgage-guide/index.html"
+  status = 200
+[[redirects]]
+  from = "/faqs"
+  to = "/faqs/index.html"
+  status = 200
+[[redirects]]
+  from = "/contact"
+  to = "/contact/index.html"
+  status = 200
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy/index.html"
+  status = 200
+[[redirects]]
+  from = "/cookies"
+  to = "/cookies/index.html"
+  status = 200
+[[redirects]]
+  from = "/terms"
+  to = "/terms/index.html"
+  status = 200
+
+# SPA fallback
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

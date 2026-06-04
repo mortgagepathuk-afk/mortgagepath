@@ -198,13 +198,20 @@ let count = 0;
 for (const route of routes) {
   const meta = PAGES[route];
   const html = buildHtmlFor(route, meta);
-  const outPath =
-    route === "/"
-      ? path.join(buildDir, "index.html")
-      : path.join(buildDir, route.replace(/^\//, ""), "index.html");
-  fs.mkdirSync(path.dirname(outPath), { recursive: true });
-  fs.writeFileSync(outPath, html);
+  // Write to both build/<route>/index.html (directory style) AND build/<route>.html
+  // (extension style) — different hosts honour different conventions.
+  if (route === "/") {
+    fs.writeFileSync(path.join(buildDir, "index.html"), html);
+    console.log(`[prerender] wrote index.html  (${html.length} bytes)`);
+  } else {
+    const clean = route.replace(/^\//, "");
+    const dirOut = path.join(buildDir, clean, "index.html");
+    const flatOut = path.join(buildDir, `${clean}.html`);
+    fs.mkdirSync(path.dirname(dirOut), { recursive: true });
+    fs.writeFileSync(dirOut, html);
+    fs.writeFileSync(flatOut, html);
+    console.log(`[prerender] wrote ${clean}/index.html + ${clean}.html  (${html.length} bytes)`);
+  }
   count += 1;
-  console.log(`[prerender] wrote ${path.relative(buildDir, outPath)}  (${html.length} bytes)`);
 }
 console.log(`[prerender] done — ${count} routes prerendered.`);
