@@ -12,10 +12,11 @@ import { useLocation } from "react-router-dom";
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
 
+  // pathname + hash are the only meaningful deps — other refs are local to the
+  // effect body and intentionally re-resolved each run.
   useEffect(() => {
     if (hash) {
       const id = hash.slice(1);
-      // Defer until the target element is in the DOM
       const tryScroll = () => {
         const el = document.getElementById(id);
         if (el) {
@@ -28,7 +29,7 @@ const ScrollToTop = () => {
       return;
     }
     window.scrollTo({ top: 0, left: 0 });
-  }, [pathname, hash]);
+  }, [pathname, hash]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return null;
 };

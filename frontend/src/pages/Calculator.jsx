@@ -13,9 +13,10 @@ const useEditableNumber = (value, onChange, { min, max, fallback = 0 } = {}) => 
   const [text, setText] = useState(String(value ?? ""));
   const [focused, setFocused] = useState(false);
 
+  // setText is a stable React state setter; safe to omit from deps.
   useEffect(() => {
     if (!focused) setText(String(value ?? ""));
-  }, [value, focused]);
+  }, [value, focused]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const clamp = (n) => {
     let v = n;
@@ -147,7 +148,10 @@ const Calculator = () => {
     return (loan / price) * 100;
   };
   const ltv = computeLtv();
+  // amortise is a pure imported helper — stable across renders.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const base = useMemo(() => amortise(loan, rate, term, 0), [loan, rate, term]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const withOver = useMemo(() => amortise(loan, rate, term, overpayment), [loan, rate, term, overpayment]);
   const monthsSaved = Math.max(base.monthsToClear - withOver.monthsToClear, 0);
   const interestSaved = Math.max(base.totalInterest - withOver.totalInterest, 0);

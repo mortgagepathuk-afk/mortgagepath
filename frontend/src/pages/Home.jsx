@@ -28,6 +28,8 @@ const MiniCalc = () => {
   const [term, setTerm] = useState(25);
   const [rate, setRate] = useState(4.75);
   const loan = Math.max(price - deposit, 0);
+  // monthlyRepayment is a pure imported helper — stable across renders.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const m = useMemo(() => monthlyRepayment(loan, rate, term), [loan, rate, term]);
   return (
     <div className="mp-card p-6 sm:p-7" data-testid="home-mini-calc">

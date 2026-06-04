@@ -96,6 +96,9 @@ const Snapshot = () => {
   };
   const back = () => setStep((s) => Math.max(s - 1, 1));
 
+  // form.income_1 and form.income_2 are the only fields read — listing
+  // the whole `form` would needlessly retrigger this memo on every keystroke.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const totalIncome = useMemo(() => (+form.income_1 || 0) + (+form.income_2 || 0), [form.income_1, form.income_2]);
 
   const submit = async () => {
@@ -295,8 +298,8 @@ const ResultsView = ({ result, form, emailSent }) => (
     <div className="mp-card p-6 mt-6">
       <div className="text-xs uppercase tracking-widest text-[#0F766E]">Suggested next steps</div>
       <ul className="mt-3 space-y-2">
-        {result.next_steps.map((s, i) => (
-          <li key={i} className="text-sm text-[#0B1220] flex gap-2"><Check className="w-4 h-4 text-[#10B981] mt-1 shrink-0" /> {s}</li>
+        {result.next_steps.map((s) => (
+          <li key={s} className="text-sm text-[#0B1220] flex gap-2"><Check className="w-4 h-4 text-[#10B981] mt-1 shrink-0" /> {s}</li>
         ))}
       </ul>
     </div>

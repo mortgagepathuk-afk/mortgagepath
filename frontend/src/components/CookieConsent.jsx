@@ -5,6 +5,15 @@ import { Cookie, ShieldCheck } from "lucide-react";
 const STORAGE_KEY = "mp-cookie-consent";
 const GA_ID = "G-WGWT44HQSP";
 
+// SECURITY NOTE: localStorage is used here to remember a single, NON-SENSITIVE
+// boolean choice ("accepted" or "rejected" for analytics cookies). It contains
+// no personal data, no tokens and no identifiers, so an XSS attack reading this
+// key has no exploit value. We deliberately do not use a cookie because:
+//   1. The choice is purely client-side (we only load GA4 if accepted).
+//   2. Storing it in localStorage avoids sending another header on every request.
+//   3. UK/EU PECR & GDPR guidance treats this as a consent-preference signal,
+//      not personal data.
+
 // Inject GA4 once, after consent is granted.
 const loadGA4 = () => {
   if (typeof window === "undefined") return;
@@ -26,6 +35,7 @@ const loadGA4 = () => {
 const CookieConsent = () => {
   const [visible, setVisible] = useState(false);
 
+  // STORAGE_KEY, loadGA4, GA_ID are stable module-level constants — safe to omit.
   useEffect(() => {
     const choice = (typeof window !== "undefined") ? localStorage.getItem(STORAGE_KEY) : null;
     if (choice === "accepted") {
@@ -36,7 +46,7 @@ const CookieConsent = () => {
     // No choice yet — show banner shortly after page load
     const t = setTimeout(() => setVisible(true), 600);
     return () => clearTimeout(t);
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const accept = () => {
     localStorage.setItem(STORAGE_KEY, "accepted");
