@@ -38,7 +38,7 @@ db = client[os.environ["DB_NAME"]]
 # Resend
 resend.api_key = os.environ.get("RESEND_API_KEY", "")
 SENDER_EMAIL = os.environ.get("SENDER_EMAIL", "onboarding@resend.dev")
-CONTACT_INBOX = os.environ.get("CONTACT_INBOX", "mortgagepathuk@gmail.com")
+CONTACT_INBOX = os.environ.get("CONTACT_INBOX", "info@mortgagepath.uk")
 OPTIN_INBOX = os.environ.get("OPTIN_INBOX", CONTACT_INBOX)
 PUBLIC_SITE_URL = os.environ.get("PUBLIC_SITE_URL", "https://mortgagepath.uk")
 
