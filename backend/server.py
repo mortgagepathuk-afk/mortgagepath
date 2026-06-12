@@ -39,6 +39,7 @@ db = client[os.environ["DB_NAME"]]
 resend.api_key = os.environ.get("RESEND_API_KEY", "")
 SENDER_EMAIL = os.environ.get("SENDER_EMAIL", "onboarding@resend.dev")
 CONTACT_INBOX = os.environ.get("CONTACT_INBOX", "mortgagepathuk@gmail.com")
+OPTIN_INBOX = os.environ.get("OPTIN_INBOX", CONTACT_INBOX)
 PUBLIC_SITE_URL = os.environ.get("PUBLIC_SITE_URL", "https://mortgagepath.uk")
 
 app = FastAPI(title="MortgagePath API")
@@ -269,7 +270,7 @@ async def create_snapshot(payload: SnapshotIn):
     # Notify ops if broker opt-in
     if payload.broker_optin:
         await send_email(
-            CONTACT_INBOX,
+            OPTIN_INBOX,
             f"[Broker opt-in] New snapshot lead — {payload.email}",
             f"<p>New broker-introduction request.</p><pre style='font-family:Inter;font-size:13px;'>"
             f"Email: {payload.email}\nJourney: {payload.journey}\nProperty: £{payload.property_value:,.0f}\n"
